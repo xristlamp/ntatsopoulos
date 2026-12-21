@@ -155,6 +155,7 @@
   .ad .body { padding: 16px 20px; display: flex; flex-direction: column; min-width: 0; }
   .ad .t { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 2.9vw, 42px); line-height: 1; }
   .ad .t em { font-style: normal; color: var(--yellow); }
+  .ad .logo { display: none; }
   .ad .sub { margin-top: 6px; color: #dcdcdc; font-size: 16px; line-height: 1.4; }
   .specs { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: auto; padding-top: 14px; color: #c9c9c9; font-size: 15px; font-weight: 600; }
   .specs span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
@@ -390,6 +391,9 @@
     .list .ad.used .body { padding: 0; flex: 1; }
     .list .ad.used .t { font-family: var(--body); font-weight: 600; font-size: 15px; line-height: 1.3; color: #b5b5b5; }
     .list .ad.used .t em { display: block; margin-bottom: 4px; font-family: var(--display); font-weight: 900; font-size: clamp(24px, 7.6vw, 36px); line-height: .95; color: var(--yellow); text-transform: uppercase; overflow-wrap: anywhere; }
+    .list .ad.used .logo { display: block; width: 100%; height: 62px; padding: 10px 14px; margin-bottom: 8px; object-fit: contain; background: #fff; border-radius: 12px; }
+    .list .ad.used .t em.has-logo { display: inline; margin: 0; font: inherit; color: var(--white); text-transform: none; }
+    .list .ad.used .t em:not(.has-logo) { display: grid; place-items: center; height: 62px; margin-bottom: 8px; background: #fff; color: #000; border-radius: 12px; font-size: 38px; }
     .list .ad.used .side { padding: 0; margin-top: 12px; flex-direction: row; align-items: center; }
     .list .ad.used .price { font-size: 19px; color: var(--white); }
     .list .ad.used .more { width: 100%; height: auto; justify-content: space-between; gap: 8px; background: none; font-size: 15px; color: var(--white); }
@@ -826,7 +830,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Π. &amp; Δ. Ντατσόπουλος Ο.Ε. – Περονοφόρα, Αμαλιάδα</span>
-    <span>Φωτογραφίες από Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Jungheinrich_forklift_in_Moscow_02.jpg">Stolbovsky</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:JungHeinrich_forklift_in_Dnipro.jpg">Alex Blokha</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Jungheinrich_forklift_in_a_builders_hardware_store_in_Girona.jpg">Marc Auledas Noguera</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Περικομμένες.</span>
+    <span>Φωτογραφίες από Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Jungheinrich_forklift_in_Moscow_02.jpg">Stolbovsky</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:JungHeinrich_forklift_in_Dnipro.jpg">Alex Blokha</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Jungheinrich_forklift_in_a_builders_hardware_store_in_Girona.jpg">Marc Auledas Noguera</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Περικομμένες. Λογότυπο UniCarriers: <a href="https://commons.wikimedia.org/wiki/File:Logo_UniCarriers.png">Unicarriers France</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>).</span>
     <span>Οι ονομασίες Jungheinrich, AntOn, Toyota, TCM, Mitsubishi, Nissan, UniCarriers και Sumitomo ανήκουν στους κατόχους τους.</span>
   </div>
 </footer>
@@ -885,6 +889,9 @@
      Προαιρετικά: type ('fork' ή 'pallet'), power ('el' ή 'diesel'), volt, batt, kgMin, kg,
      year, hours (ώρες λειτουργίας), price (σε €), used (true), img, pos, demo (true = ενδεικτική φωτογραφία), text.
      Ό,τι λείπει απλώς δεν εμφανίζεται· χωρίς price γράφει «Ρωτήστε τιμή». */
+  /* λογότυπα για τα πλακίδια των μεταχειρισμένων στο κινητό· όποια μάρκα δεν έχει αρχείο δείχνει το όνομά της */
+  var logos = { Toyota: 'images/logos/toyota.svg', Mitsubishi: 'images/logos/mitsubishi.svg', Nissan: 'images/logos/nissan.svg',
+                UniCarriers: 'images/logos/unicarriers.png', Sumitomo: 'images/logos/sumitomo.svg' };
   var ads = [
     { id: 'dfg-320', brand: 'Jungheinrich', model: 'DFG 320', type: 'fork', power: 'diesel', kg: 2000, year: '2020 έως σήμερα',
       img: 'images/dfg-320.jpg', pos: '100% 50%', demo: true, text: 'Πετρελαιοκίνητο περονοφόρο για δουλειά σε εξωτερικό χώρο.' },
@@ -899,7 +906,7 @@
     { id: 'anton-paletoforo', brand: 'AntOn', model: 'Παλετοφόρο λιθίου', type: 'pallet', power: 'el', batt: 'λιθίου', kg: 1500,
       text: 'AntOn by Jungheinrich: ηλεκτρικό παλετοφόρο με μπαταρία λιθίου.' }
   ].concat(['Toyota', 'TCM', 'Mitsubishi', 'Nissan', 'UniCarriers', 'Sumitomo'].map(function (b) {
-    return { id: 'metaxeirismena-' + b.toLowerCase(), brand: b, model: 'μεταχειρισμένα', used: true,
+    return { id: 'metaxeirismena-' + b.toLowerCase(), brand: b, model: 'μεταχειρισμένα', used: true, logo: logos[b],
              text: 'Μεταχειρισμένα μηχανήματα ' + b + ', σε όλες τις κατηγορίες. Πείτε μας τι ψάχνετε και θα σας το βρούμε.' };
   }));
 
@@ -923,7 +930,7 @@
   }
   function row(a, i) {
     return '<li' + (a.used ? ' class="u"' : '') + ' style="animation-delay:' + (i * 0.04) + 's"><a class="ad' + (a.used ? ' used' : a.img ? ' has-img' : ' no-img') + '" href="#ad-' + a.id + '">' + pic(a) +
-      '<div class="body"><div class="t"><em>' + a.brand + '</em> ' + a.model + '</div>' + (a.text ? '<div class="sub">' + a.text + '</div>' : '') +
+      '<div class="body"><div class="t">' + (a.logo ? '<img class="logo" src="' + a.logo + '" alt="" loading="lazy">' : '') + '<em' + (a.logo ? ' class="has-logo"' : '') + '>' + a.brand + '</em> ' + a.model + '</div>' + (a.text ? '<div class="sub">' + a.text + '</div>' : '') +
       '<div class="specs">' + spec('i-cal', a.year) + spec('i-clock', a.hours ? fmt(a.hours) + ' ώρες' : '') + spec(a.power === 'diesel' ? 'i-drop' : 'i-bolt', powerText(a)) +
       spec('i-kg', kgText(a)) + (a.type ? '' : spec('i-jh', 'Όλες οι κατηγορίες')) + spec('i-pin', 'Αμαλιάδα') + '</div></div>' +
       '<div class="side">' + (a.price ? '<span class="price">' + priceText(a) + '</span>' : '') + '<span class="more">Λεπτομέρειες<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></span></div></a></li>';
