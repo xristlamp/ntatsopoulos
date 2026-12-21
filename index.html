@@ -270,6 +270,19 @@
     .pic .note { font-size: 10px; left: 6px; bottom: 6px; }
     .pic .badge { font-size: 11px; left: 6px; top: 6px; }
     .ad-more { padding: 18px; }
+
+    /* αντίθεση: τα συγκεκριμένα μοντέλα σε λευκή κάρτα, τα μεταχειρισμένα σε σκούρα με περίγραμμα */
+    .ad:not(.used), .ad:not(.used):hover { background: #fff; color: #000; border-color: #fff; }
+    .ad:not(.used) .t em { color: inherit; }
+    .ad:not(.used) .specs { color: #3d3d3d; }
+    .ad:not(.used) .specs svg { color: #000; }
+    .ad:not(.used) .price { background: var(--yellow); color: #000; padding: 5px 12px 3px; border-radius: 10px; font-size: 22px; }
+    .ad:not(.used) .pic { background: #e6e6e6; }
+    .ad:not(.used) .pic .ph { color: #a3a3a3; }
+    .ad.used, .ad.used:hover { background: var(--card); border-color: rgba(255, 255, 255, .22); }
+    .ad .more { width: 36px; height: 36px; border-radius: 50%; justify-content: center; background: #000; }
+    .ad.used .more { background: var(--yellow); }
+    .ad.used .more svg { color: #000; }
     .ad-more .call { width: 100%; justify-content: center; min-height: 54px; }
   }
 
@@ -818,7 +831,7 @@
       (a.used ? '<span class="badge">Μεταχειρισμένα</span>' : '') + '</div>';
   }
   function row(a, i) {
-    return '<li style="animation-delay:' + (i * 0.04) + 's"><a class="ad" href="#ad-' + a.id + '">' + pic(a) +
+    return '<li style="animation-delay:' + (i * 0.04) + 's"><a class="ad' + (a.used ? ' used' : '') + '" href="#ad-' + a.id + '">' + pic(a) +
       '<div class="body"><div class="t"><em>' + a.brand + '</em> ' + a.model + '</div>' + (a.text ? '<div class="sub">' + a.text + '</div>' : '') +
       '<div class="specs">' + spec('i-cal', a.year) + spec('i-clock', a.hours ? fmt(a.hours) + ' ώρες' : '') + spec(a.power === 'diesel' ? 'i-drop' : 'i-bolt', powerText(a)) +
       spec('i-kg', kgText(a)) + (a.type ? '' : spec('i-jh', 'Όλες οι κατηγορίες')) + spec('i-pin', 'Αμαλιάδα') + '</div></div>' +
