@@ -344,6 +344,32 @@
   .pop .x2 { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #ececec; color: #000; font-size: 22px; line-height: 1; cursor: pointer; }
   @media (max-width: 600px) { .map { height: 560px; } .map iframe { border-radius: 22px; } }
 
+  /* κινητό: κάθε ενότητα έχει δικό της χρώμα, για να ξεχωρίζουν μεταξύ τους.
+     μαύρη κορυφή → ανοιχτό πάνελ αγγελιών → κίτρινο AntOn → μαύρα μεταχειρισμένα → ανοιχτό πάνελ επικοινωνίας */
+  @media (max-width: 600px) {
+    .ads-sec, .contact { --pad: 12px; background: #f1f0ec; color: #000; margin: 0 6px; border-radius: 28px; }
+    .ads-sec { padding-top: 12px; padding-bottom: 14px; margin-bottom: 10px; }
+    .search { box-shadow: none; border-radius: 20px; }
+    .chips button { background: #fff; color: #000; border-color: #d6d6d2; }
+    .chips button[aria-pressed=true] { background: #000; color: var(--yellow); border-color: #000; }
+    .tools { background: rgba(255, 255, 255, .86); border-color: #d6d6d2; box-shadow: 0 6px 18px rgba(0, 0, 0, .08); }
+    .tools select, .f-toggle { background: #111; color: #fff; }
+    .m-count { color: #555; }
+    .m-count b { color: #000; }
+    .ad:not(.used), .ad:not(.used):hover { border-color: #e0dfda; box-shadow: 0 6px 18px rgba(0, 0, 0, .07); }
+    .ad.used, .ad.used:hover { border-color: var(--card); color: var(--white); }
+    .list .empty { background: #fff; }
+    .empty p { color: #555; }
+    .filters { color: var(--white); }
+
+    .contact { margin-bottom: 14px; padding-top: 34px; padding-bottom: 12px; }
+    .contact .lead { color: #333; }
+    .contact .head { margin-bottom: 20px; }
+    .map iframe { border-radius: 18px; }
+    .pop { border: 2px solid #000; }
+    section.used { padding-top: 64px; padding-bottom: 64px; }
+  }
+
   footer { color: #8a8a8a; font-size: 13px; padding: 26px 0 34px; border-top: 1px solid var(--hair); }
   footer .wrap { display: flex; flex-direction: column; gap: 6px; }
 
