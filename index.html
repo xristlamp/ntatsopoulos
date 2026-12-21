@@ -321,14 +321,28 @@
 
   /* ---------- επικοινωνία ---------- */
   .contact { padding-bottom: clamp(28px, 4vw, 56px); }
-  .bigphone { display: block; margin-top: 16px; font-family: var(--display); font-weight: 900; font-size: clamp(64px, 15.5vw, 232px); line-height: .85; text-decoration: none; color: var(--yellow); font-variant-numeric: tabular-nums; white-space: nowrap; transition: letter-spacing .5s var(--ease); }
-  .bigphone:hover { letter-spacing: .012em; }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.2vw, 18px); margin-top: clamp(32px, 4vw, 56px); }
-  .cards > * { background: var(--card); border-radius: var(--r); padding: clamp(18px, 2vw, 28px); text-decoration: none; font-style: normal; transition: background .25s, transform .35s var(--ease); }
-  .cards a.c:hover { background: var(--card-2); transform: translateY(-4px); }
-  .cards span { display: block; color: var(--mute); font-size: 15px; }
-  .cards b { display: block; font-family: var(--display); font-size: clamp(34px, 3.6vw, 48px); font-weight: 800; line-height: 1.05; margin-top: 4px; font-variant-numeric: tabular-nums; }
-  .cards em { font-style: normal; display: inline-block; margin-top: 8px; color: var(--yellow); font-weight: 700; font-size: 16px; }
+
+  .contact .head > * { grid-column: 1 / -1; }
+  .map { position: relative; height: clamp(520px, 70vh, 680px); }
+  .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: var(--r); background: var(--card); pointer-events: none; filter: grayscale(1) invert(.92) contrast(.88); }
+  .map .route { position: absolute; top: 14px; right: 14px; z-index: 1; font-size: 16px; padding: 10px 16px; }
+  .pin { position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, calc(-100% - 15px)); }
+  .pin::before { content: ""; position: absolute; left: 50%; bottom: -27px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--yellow); animation: ping 2s var(--ease) infinite; }
+  @keyframes ping { from { transform: scale(.4); opacity: .8; } to { transform: scale(3.4); opacity: 0; } }
+  .pin > button { position: relative; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--yellow); color: #000; border: 4px solid #000; cursor: pointer; box-shadow: 0 10px 24px rgba(0, 0, 0, .55); transition: background .2s; }
+  .pin > button:hover, .pin > button[aria-expanded=true] { background: var(--white); }
+  .pin > button svg { width: 44px; transform: rotate(45deg); }
+  .pop { position: absolute; left: 50%; bottom: calc(100% + 22px); transform: translateX(-50%); width: min(330px, calc(100vw - 36px)); background: #fff; color: #000; border-radius: 22px; padding: 18px 18px 8px; box-shadow: 0 24px 60px rgba(0, 0, 0, .65); animation: popin .3s var(--ease) both; }
+  @keyframes popin { from { opacity: 0; transform: translate(-50%, 12px); } }
+  .pop::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 18px; height: 18px; margin-left: -9px; background: #fff; transform: rotate(45deg); }
+  .pop > b { display: block; font-family: var(--display); font-weight: 900; font-size: 34px; line-height: 1; }
+  .pop > span { display: block; margin: 2px 0 10px; color: #555; font-size: 14px; }
+  .pop .r { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #e4e4e4; text-decoration: none; font-weight: 700; font-size: 19px; line-height: 1.2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .pop .r small { display: block; font-weight: 600; font-size: 12px; color: #666; }
+  .pop .r svg { width: 20px; height: 20px; flex: none; }
+  .pop a.r:hover { color: #7a6400; }
+  .pop .x2 { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #ececec; color: #000; font-size: 22px; line-height: 1; cursor: pointer; }
+  @media (max-width: 600px) { .map { height: 560px; } .map iframe { border-radius: 22px; } }
 
   footer { color: #8a8a8a; font-size: 13px; padding: 26px 0 34px; border-top: 1px solid var(--hair); }
   footer .wrap { display: flex; flex-direction: column; gap: 6px; }
@@ -382,7 +396,7 @@
     .hero .actions a { justify-content: center; }
     .hero h1 { font-size: clamp(60px, 19.5vw, 110px); }
     .anton-sec { padding-top: 0; }
-    .facts, .cards { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr; }
     .fact { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; padding: 14px 18px; }
     .fact span { margin-top: 0; }
     .anton h2 { font-size: 31vw; }
@@ -415,23 +429,18 @@
     .hero .call, .ghost { font-size: 18px; padding: 15px 20px; }
 
     /* επικοινωνία */
-    .cards { grid-template-columns: 1fr 1fr; }
-    .cards > :last-child { grid-column: 1 / -1; }
-    .cards > * { padding: 16px; border-radius: 22px; }
-    .cards b { font-size: 29px; }
-    .bigphone { font-size: 17.6vw; }
     footer { padding-bottom: 20px; }
   }
   @media (max-width: 359px) { .brand svg { display: none; } }
 
   /* οθόνες αφής: όχι «κολλημένα» εφέ, αλλά απόκριση στο πάτημα */
   @media (hover: none) {
-    .fact:hover, .call:hover, .cards a.c:hover { transform: none; }
+    .fact:hover, .call:hover { transform: none; }
     .ad:hover .pic img { transform: none; }
     .ad-more .call:hover { background: #000; color: var(--yellow); }
     .call:hover { background: var(--yellow); }
     .anton .call:hover { background: #000; color: var(--yellow); }
-    .call:active, .ghost:active, .ad:active, .cards a.c:active, .tabs a:active { transform: scale(.97); }
+    .call:active, .ghost:active, .ad:active, .pin > button:active, .tabs a:active { transform: scale(.97); }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -728,12 +737,26 @@
 
   <section id="epikoinonia" class="contact" data-name="ΕΠΙΚΟΙΝΩΝΙΑ">
     <div class="wrap">
-      <h2 class="reveal">ΕΠΙΚΟΙΝΩΝΙΑ</h2>
-      <a class="bigphone reveal" href="tel:+306936898640" aria-label="Κλήση στο κινητό 693 6898640">693 6898640</a>
-      <div class="cards reveal">
-        <a class="c" href="tel:+302622028422"><span>Τηλέφωνο</span><b>26220 28422</b><em>Κλήση</em></a>
-        <div><span>Fax</span><b>26220 22002</b></div>
-        <a class="c" href="https://www.google.com/maps/search/?api=1&query=%CE%A4%CE%AD%CF%81%CE%BC%CE%B1+%CE%9F%CE%BB%CF%85%CE%BC%CF%80%CE%AF%CE%B1%CF%82+%CE%91%CE%BC%CE%B1%CE%BB%CE%B9%CE%AC%CE%B4%CE%B1" target="_blank" rel="noopener"><span>Διεύθυνση</span><b>Τέρμα Ολυμπίας, Αμαλιάδα</b><em>Άνοιγμα στον χάρτη</em></a>
+      <div class="head reveal">
+        <h2>ΕΠΙΚΟΙΝΩΝΙΑ</h2>
+        <p class="lead">Θα μας βρείτε στο Τέρμα Ολυμπίας, στην Αμαλιάδα. Πατήστε το σήμα μας στον χάρτη για τα στοιχεία επικοινωνίας.</p>
+      </div>
+      <div class="map reveal">
+        <iframe title="Χάρτης: Τέρμα Ολυμπίας, Αμαλιάδα" loading="lazy" tabindex="-1" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=%CE%A4%CE%AD%CF%81%CE%BC%CE%B1+%CE%9F%CE%BB%CF%85%CE%BC%CF%80%CE%AF%CE%B1%CF%82+%CE%91%CE%BC%CE%B1%CE%BB%CE%B9%CE%AC%CE%B4%CE%B1&amp;z=15&amp;hl=el&amp;output=embed"></iframe>
+        <a class="call route" href="https://www.google.com/maps/search/?api=1&amp;query=%CE%A4%CE%AD%CF%81%CE%BC%CE%B1+%CE%9F%CE%BB%CF%85%CE%BC%CF%80%CE%AF%CE%B1%CF%82+%CE%91%CE%BC%CE%B1%CE%BB%CE%B9%CE%AC%CE%B4%CE%B1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Οδηγίες</a>
+        <div class="pin">
+          <button type="button" id="pin" aria-expanded="false" aria-controls="pop" aria-label="Εμφάνιση στοιχείων επικοινωνίας">
+            <svg viewBox="0 0 330 256" aria-hidden="true"><use href="#forklift"/></svg>
+          </button>
+          <div class="pop" id="pop" role="dialog" aria-label="Στοιχεία επικοινωνίας" hidden>
+            <button type="button" class="x2" id="popx" aria-label="Κλείσιμο">×</button>
+            <b>ΠΕΡΟΝΟΦΟΡΑ</b>
+            <span>Π. &amp; Δ. Ντατσόπουλος Ο.Ε. · Τέρμα Ολυμπίας, Αμαλιάδα</span>
+            <a class="r" href="tel:+306936898640"><svg aria-hidden="true"><use href="#phone"/></svg><div><small>Κινητό</small>693 6898640</div></a>
+            <a class="r" href="tel:+302622028422"><svg aria-hidden="true"><use href="#phone"/></svg><div><small>Τηλέφωνο</small>26220 28422</div></a>
+            <!-- EMAIL: όταν δοθεί η διεύθυνση, μπαίνει εδώ μια γραμμή <a class="r" href="mailto:..."> -->
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -788,6 +811,14 @@
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
+
+  /* --- χάρτης: το σήμα ανοίγει και κλείνει το παράθυρο με τα στοιχεία --- */
+  var pin = document.getElementById('pin'), pop = document.getElementById('pop');
+  function setPop(open) { pop.hidden = !open; pin.setAttribute('aria-expanded', open); }
+  pin.addEventListener('click', function () { setPop(pop.hidden); });
+  document.getElementById('popx').addEventListener('click', function () { setPop(false); pin.focus(); });
+  addEventListener('click', function (e) { if (!pop.hidden && !e.target.closest('.pin')) setPop(false); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') setPop(false); });
 
   /* --- αγγελίες ---
      Για νέα αγγελία προσθέστε μια γραμμή στον πίνακα. Υποχρεωτικά: id, brand, model.
