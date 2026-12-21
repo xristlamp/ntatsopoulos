@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Περονοφόρα Ντατσόπουλος – Jungheinrich, AntOn και μεταχειρισμένα | Αμαλιάδα</title>
+<meta name="description" content="Π. &amp; Δ. Ντατσόπουλος Ο.Ε. – Εμπορία περονοφόρων στην Αμαλιάδα. Jungheinrich DFG 320, EFG 215/220, σειρά ERE, AntOn by Jungheinrich και μεταχειρισμένα όλων των μαρκών.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --card: #171717;
+    --card-2: #222;
+    --yellow: #ffd200;
+    --white: #fff;
+    --mute: #a3a3a3;
+    --hair: rgba(255, 255, 255, .12);
+    --display: "Sofia Sans Extra Condensed", Bahnschrift, "Arial Narrow", sans-serif;
+    --body: "Sofia Sans", "Segoe UI", Roboto, Arial, sans-serif;
+    --pad: clamp(18px, 5vw, 72px);
+    --max: 1280px;
+    --r: clamp(20px, 2.4vw, 32px);
+    --ease: cubic-bezier(.2, .8, .2, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { -webkit-tap-highlight-color: transparent; font-family: var(--body); font-size: 18px; line-height: 1.55; color: var(--white); background: var(--bg); overflow-x: hidden; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  .on-yellow :focus-visible { outline-color: #000; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+  section { padding-top: clamp(56px, 8vw, 112px); padding-bottom: clamp(56px, 8vw, 112px); }
+
+  h1, h2, h3 { font-family: var(--display); font-weight: 900; line-height: 0.9; letter-spacing: 0.005em; }
+  h2 { font-size: clamp(52px, 8.5vw, 124px); }
+  .lead { font-size: clamp(18px, 1.7vw, 23px); max-width: 32em; color: #e4e4e4; }
+  .head { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(16px, 5vw, 72px); align-items: end; margin-bottom: clamp(28px, 4vw, 52px); }
+
+  /* ---------- header: αιωρούμενη μπάρα ---------- */
+  header { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 0; right: 0; z-index: 30; pointer-events: none; }
+  header .bar {
+    pointer-events: auto; max-width: calc(var(--max) - 2 * var(--pad) + 28px); margin: 0 max(10px, calc(var(--pad) - 14px));
+    display: flex; align-items: center; gap: 24px; height: 60px; padding: 0 8px 0 18px;
+    background: rgba(18, 18, 18, .72); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+    border: 1px solid var(--hair); border-radius: 999px;
+  }
+  @media (min-width: 1300px) { header .bar { margin: 0 auto; } }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; min-width: 0; }
+  .brand svg { width: 40px; flex: none; }
+  .brand b { font-family: var(--display); font-size: 27px; font-weight: 800; letter-spacing: 0.04em; color: var(--yellow); line-height: 1; }
+  .brand span { font-size: 13px; white-space: nowrap; color: var(--mute); }
+  nav { display: flex; gap: 4px; }
+  nav a { text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 999px; transition: background .2s, color .2s; }
+  nav a:hover, nav a.on { background: rgba(255, 255, 255, .1); }
+  nav a.on { color: var(--yellow); }
+  .call {
+    display: inline-flex; align-items: center; gap: 10px; background: var(--yellow); color: #000; font-weight: 700;
+    text-decoration: none; padding: 11px 18px; border-radius: 999px; white-space: nowrap; font-variant-numeric: tabular-nums;
+    transition: background .2s, color .2s, transform .25s var(--ease);
+  }
+  .call:hover { background: var(--white); transform: scale(1.04); }
+  .call svg { width: 1em; height: 1em; flex: none; }
+  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: var(--yellow); transform-origin: left; transform: scaleX(var(--p, 0)); z-index: 40; }
+
+  /* ---------- ο ιστός στο πλάι: το φορτίο ανεβαίνει όσο κατεβαίνει η σελίδα ---------- */
+  .mast { position: fixed; right: 18px; top: 96px; bottom: 22px; width: 96px; z-index: 20; pointer-events: none; display: none; }
+  .mast::before, .mast::after { content: ""; position: absolute; top: 0; bottom: 0; width: 5px; border-radius: 3px; background: #3d3d3d; }
+  .mast::before { right: 24px; } .mast::after { right: 6px; }
+  .lift { position: absolute; right: 0; width: 96px; height: 58px; bottom: calc(var(--p, 0) * (100% - 58px)); }
+  .lift svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .lift .where { position: absolute; right: 40px; bottom: 100%; margin-bottom: 4px; white-space: nowrap; font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: .06em; color: #000; background: var(--yellow); padding: 1px 8px 0; border-radius: 6px; }
+  @media (min-width: 1400px) { .mast { display: block; } .progress { display: none; } }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; padding: 0; min-height: min(100vh, 940px); min-height: min(100svh, 940px); display: flex; flex-direction: column; }
+  .hero::before { content: ""; position: absolute; right: -10%; bottom: -30%; width: 70%; aspect-ratio: 1; background: radial-gradient(closest-side, rgba(255, 210, 0, .17), transparent); }
+  .hero .stripes { position: absolute; top: 0; right: 0; height: 66%; width: auto; max-width: 46%; animation: slide 1s var(--ease) both; }
+  .hero .machine { position: absolute; right: max(7vw, calc((100vw - var(--max)) / 2 + 40px)); bottom: 150px; width: min(33vw, 460px); }
+  .hero .copy { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: 120px; padding-bottom: 150px; width: 100%; }
+  .hero h1 { font-size: clamp(68px, 11vw, 176px); color: var(--yellow); }
+  .hero h1 small { display: block; color: var(--white); font-size: 0.3em; font-weight: 800; letter-spacing: 0.03em; margin-top: 0.3em; }
+  .hero .lead { max-width: 24em; margin-top: 22px; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .hero .call { font-size: 20px; padding: 16px 28px; }
+  .ghost { display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid rgba(255, 255, 255, .5); border-radius: 999px; padding: 14px 26px; font-weight: 700; font-size: 20px; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
+  .ghost:hover { background: var(--white); color: #000; border-color: var(--white); }
+  .draw * { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.5s var(--ease) forwards; }
+  .draw *:nth-child(3n)   { animation-delay: .35s; }
+  .draw *:nth-child(3n+1) { animation-delay: .6s; }
+  .draw *:nth-child(3n+2) { animation-delay: .85s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes slide { from { transform: translate(18%, -18%); opacity: 0; } }
+  .hero h1, .hero .lead, .hero .actions { animation: rise .9s var(--ease) both; }
+  .hero .lead { animation-delay: .12s; } .hero .actions { animation-delay: .22s; }
+  @keyframes rise { from { transform: translateY(28px); opacity: 0; } }
+
+
+  /* ---------- αγγελίες: αναζήτηση, φίλτρα, λίστα ---------- */
+  .ads-sec { padding-top: 0; margin-top: -96px; position: relative; z-index: 2; }
+  .search { background: var(--yellow); color: #000; border-radius: var(--r); padding: clamp(20px, 3vw, 36px) clamp(20px, 3.4vw, 44px); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px clamp(20px, 4vw, 56px); align-items: center; box-shadow: 0 40px 80px -40px rgba(255, 210, 0, .35); }
+  .search h2 { font-size: clamp(40px, 4.6vw, 64px); }
+  .search label { position: relative; display: block; }
+  .search label svg { position: absolute; left: 20px; top: 50%; width: 24px; height: 24px; transform: translateY(-50%); pointer-events: none; }
+  .search input { width: 100%; height: 62px; padding: 0 22px 0 56px; border: 2px solid #000; border-radius: 999px; background: #fff; color: #000; font: 600 19px var(--body); }
+  .search input::placeholder { color: #6b6b6b; }
+
+  .ads { display: grid; grid-template-columns: 280px minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "f t" "f l"; gap: 12px clamp(14px, 2vw, 28px); align-items: start; margin-top: clamp(14px, 2vw, 28px); }
+  .tools { grid-area: t; display: flex; align-items: center; gap: 10px; min-height: 46px; }
+  .tools .count { margin-right: auto; font-weight: 700; font-size: 17px; }
+  .tools .count b { color: var(--yellow); }
+  .tools select, .f-toggle { height: 46px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--hair); background: var(--card); color: #fff; font: 600 15px var(--body); cursor: pointer; color-scheme: dark; }
+  .tools select { max-width: 100%; min-width: 0; }
+  .f-toggle { display: none; align-items: center; gap: 8px; }
+  .f-toggle svg { width: 18px; height: 18px; }
+  .f-toggle b { min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--yellow); color: #000; font-size: 12px; line-height: 20px; text-align: center; }
+  .f-toggle b:empty { display: none; }
+  .chips, .m-count, .f-head, .f-back, .apply { display: none; }
+
+  .filters { grid-area: f; position: sticky; top: 90px; max-height: calc(100vh - 106px); overflow-y: auto; background: var(--card); border-radius: 24px; padding: 4px 20px 20px; scrollbar-width: thin; }
+  .filters fieldset { border: 0; min-width: 0; margin-top: 16px; padding: 0 0 12px; border-bottom: 1px solid var(--hair); }
+  .filters legend { padding: 0; margin-bottom: 6px; font-weight: 700; font-size: 13px; letter-spacing: .08em; color: var(--mute); }
+  .chk { display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; font-weight: 600; font-size: 16px; }
+  .chk input { -webkit-appearance: none; appearance: none; flex: none; width: 22px; height: 22px; border: 2px solid #777; border-radius: 7px; cursor: pointer; transition: background-color .15s, border-color .15s; }
+  .chk input:checked { border-color: var(--yellow); background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 14px no-repeat; }
+  .chk i { margin-left: auto; font-style: normal; font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .kgrow { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-weight: 600; font-size: 15px; }
+  .kgrow output { font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1; color: var(--yellow); white-space: nowrap; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 30px; background: none; margin-top: 4px; cursor: pointer; }
+  input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(var(--yellow), var(--yellow)) 0 / var(--fill, 0%) 100% no-repeat, #3a3a3a; }
+  input[type=range]::-moz-range-track { height: 8px; border-radius: 4px; background: #3a3a3a; }
+  input[type=range]::-moz-range-progress { height: 8px; border-radius: 4px; background: var(--yellow); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -9px; border-radius: 50%; background: var(--yellow); border: 5px solid var(--card); box-shadow: 0 0 0 2px var(--yellow); }
+  input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--yellow); border: 5px solid var(--card); box-shadow: 0 0 0 2px var(--yellow); }
+  .clear { margin-top: 16px; width: 100%; height: 46px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .4); background: none; color: #fff; font: 700 15px var(--body); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .clear:hover { background: #fff; color: #000; border-color: #fff; }
+
+  .res { grid-area: l; min-width: 0; }
+  .list { list-style: none; display: grid; gap: 12px; }
+  .list li { animation: pop .4s var(--ease) both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(12px); } }
+  .ad { display: grid; grid-template-columns: clamp(190px, 27%, 290px) minmax(0, 1fr) auto; background: var(--card); border: 1px solid transparent; border-radius: 22px; overflow: hidden; text-decoration: none; transition: background .2s, border-color .2s; }
+  .ad:hover { background: var(--card-2); border-color: var(--yellow); }
+  .pic { position: relative; aspect-ratio: 4 / 3; background: #0f0f0f; overflow: hidden; display: grid; place-items: center; }
+  .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+  .ad:hover .pic img { transform: scale(1.05); }
+  .pic .ph { width: 58%; color: #4d4d4d; }
+  .pic .note { position: absolute; left: 8px; bottom: 8px; font-size: 11px; line-height: 1.5; padding: 1px 8px; border-radius: 999px; background: rgba(0, 0, 0, .65); color: #ddd; }
+  .pic .badge { position: absolute; left: 8px; top: 8px; font-size: 12px; font-weight: 700; line-height: 1.5; padding: 2px 10px; border-radius: 999px; background: var(--yellow); color: #000; }
+  .ad .body { padding: 16px 20px; display: flex; flex-direction: column; min-width: 0; }
+  .ad .t { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 2.9vw, 42px); line-height: 1; }
+  .ad .t em { font-style: normal; color: var(--yellow); }
+  .ad .sub { margin-top: 6px; color: #dcdcdc; font-size: 16px; line-height: 1.4; }
+  .specs { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: auto; padding-top: 14px; color: #c9c9c9; font-size: 15px; font-weight: 600; }
+  .specs span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .specs svg { width: 17px; height: 17px; flex: none; color: var(--yellow); }
+  .ad .side { padding: 16px 20px 16px 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .price { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 2.6vw, 38px); line-height: 1; color: var(--yellow); white-space: nowrap; }
+  .ad .more { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; white-space: nowrap; }
+  .ad .more svg { width: 18px; height: 18px; color: var(--yellow); transition: transform .3s var(--ease); }
+  .ad:hover .more svg { transform: translate(3px, 3px); }
+  .list .empty { background: var(--card); border-radius: 22px; padding: 28px; }
+  .empty b { display: block; font-family: var(--display); font-weight: 800; font-size: 36px; line-height: 1; }
+  .empty p { margin-top: 8px; color: var(--mute); }
+  .ad-more { margin-top: 12px; background: var(--yellow); color: #000; border-radius: 22px; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .ad-more b { display: block; font-family: var(--display); font-weight: 900; font-size: clamp(30px, 3vw, 42px); line-height: 1; }
+  .ad-more span { font-weight: 600; }
+  .ad-more .call { background: #000; color: var(--yellow); }
+  .ad-more .call:hover { background: var(--white); color: #000; }
+
+  /* καρτέλα αγγελίας */
+  html:has(dialog[open]) { overflow: hidden; }
+  .sheet { border: 0; padding: 0; margin: auto; width: min(1000px, calc(100vw - 20px)); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); overflow: auto; background: var(--card); color: var(--white); border-radius: var(--r); }
+  .sheet::backdrop { background: rgba(0, 0, 0, .78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .sheet[open] { animation: rise .45s var(--ease) both; }
+  .sheet .x { position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .65); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+  .sheet .x:hover { background: var(--yellow); color: #000; }
+  .d { display: grid; grid-template-columns: 1.1fr 1fr; }
+  .d .pic { aspect-ratio: auto; min-height: 440px; }
+  .d-in { padding: clamp(20px, 3vw, 36px); }
+  .d-in .kicker { color: var(--yellow); font-weight: 700; font-size: 15px; letter-spacing: .06em; }
+  .d-in h3 { font-size: clamp(44px, 5vw, 68px); margin-top: 6px; padding-right: 36px; }
+  .d-in .price { margin-top: 14px; font-size: clamp(34px, 3.4vw, 46px); }
+  .d-in p { margin-top: 12px; color: #dcdcdc; font-size: 17px; }
+  .d-in dl { margin-top: 18px; display: grid; grid-template-columns: auto 1fr; }
+  .d-in dt, .d-in dd { padding: 9px 0; border-top: 1px solid var(--hair); font-size: 16px; }
+  .d-in dt { color: var(--mute); padding-right: 20px; }
+  .d-in dd { font-weight: 700; text-align: right; }
+  .d-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .d-act a { flex: 1; justify-content: center; font-size: 18px; white-space: nowrap; }
+  .d-act .call { padding: 14px 20px; }
+  .d-act .ghost { padding: 12px 20px; }
+
+  @media (max-width: 960px) {
+    .search { grid-template-columns: 1fr; }
+    .ads { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "t" "f" "l"; }
+    .ads-sec { z-index: auto; }
+
+    /* γρήγορες επιλογές κάτω από την αναζήτηση */
+    .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; margin: 12px calc(-1 * var(--pad)) 0; padding: 2px var(--pad); }
+    .chips::-webkit-scrollbar { display: none; }
+    .chips button { flex: none; height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--hair); background: var(--card); color: #fff; font: 700 15px var(--body); cursor: pointer; transition: background .2s, color .2s; }
+    .chips button[aria-pressed=true] { background: var(--yellow); color: #000; border-color: var(--yellow); }
+    .ads { margin-top: 12px; }
+
+    /* φίλτρα και ταξινόμηση: μένουν κολλημένα επάνω όσο κυλάει η λίστα */
+    .tools { position: sticky; top: 82px; z-index: 5; gap: 6px; min-height: 0; padding: 5px; border: 1px solid var(--hair); border-radius: 999px;
+             background: rgba(18, 18, 18, .82); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+    .tools .count { padding-left: 14px; }
+    .tools select, .f-toggle { height: 44px; border-color: transparent; background: rgba(255, 255, 255, .09); }
+    .f-toggle { display: inline-flex; }
+
+    /* φίλτρα: φύλλο που ανεβαίνει από κάτω */
+    html.f-open { overflow: hidden; }
+    .f-back { display: block; position: fixed; inset: 0; z-index: 59; background: rgba(0, 0, 0, .72); opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .f-open .f-back { opacity: 1; pointer-events: auto; }
+    .filters { position: fixed; left: 0; right: 0; top: auto; bottom: 0; z-index: 60; max-height: 86vh; max-height: 86dvh; padding: 0 20px; border-radius: 26px 26px 0 0;
+               overscroll-behavior: contain; transform: translateY(105%); visibility: hidden; transition: transform .35s var(--ease), visibility 0s .35s; }
+    .filters.open { transform: none; visibility: visible; transition: transform .35s var(--ease); }
+    .filters fieldset:last-of-type { border-bottom: 0; }
+    .f-head { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1; background: var(--card); padding: 18px 0 6px; }
+    .f-head b { font-family: var(--display); font-weight: 900; font-size: 38px; line-height: 1; }
+    .f-head button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .1); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+    .f-foot { position: sticky; bottom: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px; background: var(--card); padding: 12px 0 calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--hair); }
+    .f-foot .clear { margin-top: 0; width: auto; height: 52px; padding: 0 20px; }
+    .f-foot .w { display: none; }
+    .apply { display: block; height: 52px; border: 0; border-radius: 999px; background: var(--yellow); color: #000; font: 700 17px var(--body); cursor: pointer; }
+    .chk { padding: 9px 0; font-size: 17px; }
+    .chk input { width: 26px; height: 26px; }
+  }
+  @media (max-width: 760px) {
+    /* καρτέλα αγγελίας: φύλλο από κάτω, με τα τηλέφωνα πάντα ορατά */
+    .sheet { width: 100vw; max-width: 100vw; max-height: 94vh; max-height: 94dvh; margin: auto 0 0; border-radius: 26px 26px 0 0; overscroll-behavior: contain; }
+    .sheet[open] { animation: up .4s var(--ease) both; }
+    @keyframes up { from { transform: translateY(100%); } }
+    .sheet .x { position: sticky; display: block; margin: 12px 12px -56px auto; }
+    .d { grid-template-columns: 1fr; }
+    .d .pic { min-height: 0; aspect-ratio: 4 / 3; }
+    .d-in { padding: 18px 18px 0; }
+    .d-in h3 { padding-right: 0; }
+    .d-act { position: sticky; bottom: 0; margin: 14px -18px 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--hair); }
+  }
+  @media (max-width: 600px) {
+    .ads-sec { margin-top: 0; }
+    .search { border-radius: 26px; padding: 20px 18px; }
+    .search h2 { font-size: 38px; }
+    .search input { height: 54px; font-size: 17px; padding-left: 50px; }
+    .search label svg { left: 17px; }
+    .tools { top: 76px; }
+    .tools .count { display: none; }
+    .f-toggle, .tools select { flex: 1 1 0; font-size: 16px; }
+    .f-toggle { justify-content: center; }
+    .m-count { display: block; margin: 2px 4px 10px; font-weight: 700; font-size: 15px; color: var(--mute); }
+    .m-count b { color: var(--yellow); }
+    .ad { grid-template-columns: 38% minmax(0, 1fr); border-radius: 18px; }
+    .ad .pic { grid-row: 1 / span 2; aspect-ratio: auto; min-height: 138px; }
+    .ad .body { padding: 12px 12px 4px; }
+    .ad .t { font-size: 27px; }
+    .ad .sub { display: none; }
+    .specs { gap: 3px 12px; padding-top: 8px; font-size: 13px; }
+    .specs svg { width: 15px; height: 15px; }
+    .ad .side { grid-column: 2; flex-direction: row; align-items: center; padding: 6px 12px 12px; }
+    .ad .price { font-size: 25px; }
+    .ad .more { font-size: 0; gap: 0; }
+    .pic .note { font-size: 10px; left: 6px; bottom: 6px; }
+    .pic .badge { font-size: 11px; left: 6px; top: 6px; }
+    .ad-more { padding: 18px; }
+    .ad-more .call { width: 100%; justify-content: center; min-height: 54px; }
+  }
+
+  /* ---------- AntOn ---------- */
+  .anton-sec { padding-top: 0; }
+  .anton { background: var(--yellow); color: #000; position: relative; overflow: hidden; border-radius: var(--r); margin: 0 clamp(8px, 1.6vw, 24px); padding: clamp(64px, 8vw, 112px) 0; }
+  .anton::before, .anton::after { content: ""; position: absolute; left: -60px; right: -60px; height: 20px; background: repeating-linear-gradient(-45deg, #000 0 20px, transparent 20px 40px); animation: belt 1.6s linear infinite; }
+  .anton::before { top: 0; } .anton::after { bottom: 0; animation-direction: reverse; }
+  @keyframes belt { to { transform: translateX(56.57px); } }
+  .anton h2 { font-size: clamp(120px, 30vw, 450px); line-height: 0.74; letter-spacing: -0.01em; margin-left: -0.03em; white-space: nowrap; }
+  .anton .cols { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(28px, 5vw, 72px); margin-top: clamp(28px, 4vw, 56px); align-items: start; }
+  .anton .by { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 3.4vw, 46px); line-height: 1; }
+  .anton .lead { margin-top: 16px; color: #000; }
+  .anton img { display: block; width: 100%; margin-top: 16px; border-radius: 20px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .fact { background: #000; color: var(--white); padding: 20px 20px 22px; border-radius: 20px; transition: transform .3s var(--ease); }
+  .fact:hover { transform: translateY(-6px) rotate(-1deg); }
+  .fact b { display: block; font-family: var(--display); font-weight: 900; font-size: clamp(44px, 5vw, 72px); line-height: .95; color: var(--yellow); white-space: nowrap; }
+  .fact span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.35; }
+  .anton .call { background: #000; color: var(--yellow); margin-top: 28px; font-size: 19px; padding: 15px 26px; }
+  .anton .call:hover { background: var(--white); color: #000; }
+
+  /* ---------- μεταχειρισμένα ---------- */
+  .used { overflow: hidden; }
+  .marquee { display: flex; font-family: var(--display); font-weight: 900; font-size: clamp(64px, 11vw, 168px); line-height: 1; white-space: nowrap; }
+  .marquee + .marquee { margin-top: 0.06em; }
+  .marquee ul { list-style: none; display: flex; flex: none; animation: scroll 38s linear infinite; }
+  .marquee.rev ul { animation-direction: reverse; animation-duration: 46s; }
+  .marquee li { padding-right: 0.5em; }
+  .marquee li:nth-child(even) { color: transparent; -webkit-text-stroke: 2px var(--yellow); }
+  .marquee.rev li:nth-child(odd) { color: var(--yellow); }
+  .marquee.rev li:nth-child(even) { -webkit-text-stroke-color: var(--white); }
+  .marquee:hover ul { animation-play-state: paused; }
+  @keyframes scroll { to { transform: translateX(-100%); } }
+  .used .after { margin-top: clamp(32px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+
+  /* ---------- επικοινωνία ---------- */
+  .contact { padding-bottom: clamp(28px, 4vw, 56px); }
+  .bigphone { display: block; margin-top: 16px; font-family: var(--display); font-weight: 900; font-size: clamp(64px, 15.5vw, 232px); line-height: .85; text-decoration: none; color: var(--yellow); font-variant-numeric: tabular-nums; white-space: nowrap; transition: letter-spacing .5s var(--ease); }
+  .bigphone:hover { letter-spacing: .012em; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.2vw, 18px); margin-top: clamp(32px, 4vw, 56px); }
+  .cards > * { background: var(--card); border-radius: var(--r); padding: clamp(18px, 2vw, 28px); text-decoration: none; font-style: normal; transition: background .25s, transform .35s var(--ease); }
+  .cards a.c:hover { background: var(--card-2); transform: translateY(-4px); }
+  .cards span { display: block; color: var(--mute); font-size: 15px; }
+  .cards b { display: block; font-family: var(--display); font-size: clamp(34px, 3.6vw, 48px); font-weight: 800; line-height: 1.05; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .cards em { font-style: normal; display: inline-block; margin-top: 8px; color: var(--yellow); font-weight: 700; font-size: 16px; }
+
+  footer { color: #8a8a8a; font-size: 13px; padding: 26px 0 34px; border-top: 1px solid var(--hair); }
+  footer .wrap { display: flex; flex-direction: column; gap: 6px; }
+
+  .js .reveal { opacity: 0; transform: translateY(36px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0s); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- κάτω μπάρα πλοήγησης (κινητό και ταμπλετ) ---------- */
+  .tabs { display: none; }
+
+  @media (max-width: 1180px) { .brand span { display: none; } }
+
+  /* ταμπλετ και κινητό */
+  @media (max-width: 960px) {
+    header nav, .brand span { display: none; }
+    body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+    .tabs {
+      position: fixed; z-index: 30; left: 50%; transform: translateX(-50%);
+      bottom: calc(12px + env(safe-area-inset-bottom)); max-width: calc(100vw - 20px);
+      display: flex; gap: 2px; padding: 6px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+      background: rgba(18, 18, 18, .82); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid var(--hair); border-radius: 999px; box-shadow: 0 12px 32px rgba(0, 0, 0, .5);
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tabs a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; transition: background .25s, color .25s; }
+    .tabs a.on { background: var(--yellow); color: #000; }
+    .tabs svg { display: none; }
+    .head { grid-template-columns: 1fr; }
+    .anton .cols { grid-template-columns: 1fr; }
+    .hero .stripes { height: 46%; max-width: 52%; }
+    .hero .machine { width: 36vw; right: 5vw; bottom: 170px; }
+    .hero .lead { max-width: 21em; }
+  }
+
+  /* ταμπλετ: δύο στήλες */
+  @media (min-width: 601px) and (max-width: 960px) {
+    .hero h1 { font-size: clamp(68px, 13vw, 124px); }
+    .hero .lead { max-width: 50%; }
+    .hero .actions { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* κινητό: μία στήλη */
+  @media (max-width: 600px) {
+    section { padding-top: 52px; padding-bottom: 52px; }
+    .hero { min-height: 0; }
+    .hero .stripes { height: 140px; max-width: 66%; }
+    .hero .machine { position: relative; right: auto; bottom: auto; width: min(58vw, 260px); margin: 0 var(--pad) 120px auto; }
+    .hero .copy { padding-top: 150px; padding-bottom: 20px; justify-content: flex-end; }
+    .hero .lead { max-width: none; }
+    .hero .actions { flex-direction: column; align-items: stretch; }
+    .hero .actions a { justify-content: center; }
+    .hero h1 { font-size: clamp(60px, 19.5vw, 110px); }
+    .anton-sec { padding-top: 0; }
+    .facts, .cards { grid-template-columns: 1fr; }
+    .fact { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; padding: 14px 18px; }
+    .fact span { margin-top: 0; }
+    .anton h2 { font-size: 31vw; }
+    .used .after .call, .anton .call { width: 100%; justify-content: center; min-height: 54px; }
+    .marquee li:nth-child(even) { -webkit-text-stroke-width: 1.5px; }
+    .brand b { font-size: 24px; } .brand svg { width: 34px; }
+    header .bar { height: 54px; gap: 10px; padding: 0 6px 0 12px; }
+    header .call { padding: 9px 14px; font-size: 15px; }
+  }
+  /* κινητό: σχεδιασμένο ξεχωριστά */
+  @media (max-width: 600px) {
+    /* κάτω μπάρα σαν εφαρμογή */
+    body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+    .tabs { left: 0; right: 0; bottom: 0; transform: none; max-width: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+            padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; border-width: 1px 0 0; background: rgba(14, 14, 14, .9); }
+    .tabs a.t-only { display: none; }
+    .tabs a { flex-direction: column; justify-content: center; gap: 3px; min-height: 54px; padding: 0; font-size: 11px; color: #b5b5b5; border-radius: 14px; }
+    .tabs svg { display: block; width: 23px; height: 23px; }
+    .tabs a.on { background: none; color: var(--yellow); }
+    .tabs a.on svg { transform: translateY(-2px) scale(1.12); transition: transform .3s var(--ease); }
+
+    /* κορυφή: μηχάνημα πάνω, τίτλος κάτω, σε μία οθόνη */
+    .hero { min-height: min(calc(100vh - 70px), 780px); min-height: min(calc(100svh - 70px), 780px); }
+    .hero .stripes { height: 210px; max-width: 78%; }
+    .hero .machine { position: absolute; top: 112px; left: 4vw; right: auto; bottom: auto; width: 68vw; max-width: 320px; margin: 0; }
+    .hero .copy { padding-top: min(calc(112px + 53vw + 20px), 380px); padding-bottom: 26px; justify-content: flex-end; }
+    .hero h1 small { font-size: 0.29em; }
+    .hero .lead { font-size: 17px; margin-top: 14px; }
+    .hero .actions { margin-top: 22px; gap: 10px; }
+    .hero .call, .ghost { font-size: 18px; padding: 15px 20px; }
+
+    /* επικοινωνία */
+    .cards { grid-template-columns: 1fr 1fr; }
+    .cards > :last-child { grid-column: 1 / -1; }
+    .cards > * { padding: 16px; border-radius: 22px; }
+    .cards b { font-size: 29px; }
+    .bigphone { font-size: 17.6vw; }
+    footer { padding-bottom: 20px; }
+  }
+  @media (max-width: 359px) { .brand svg { display: none; } }
+
+  /* οθόνες αφής: όχι «κολλημένα» εφέ, αλλά απόκριση στο πάτημα */
+  @media (hover: none) {
+    .fact:hover, .call:hover, .cards a.c:hover { transform: none; }
+    .ad:hover .pic img { transform: none; }
+    .ad-more .call:hover { background: #000; color: var(--yellow); }
+    .call:hover { background: var(--yellow); }
+    .anton .call:hover { background: #000; color: var(--yellow); }
+    .call:active, .ghost:active, .ad:active, .cards a.c:active, .tabs a:active { transform: scale(.97); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .draw * { stroke-dashoffset: 0; }
+    .js .reveal { opacity: 1; transform: none; }
+    .marquee { flex-wrap: wrap; white-space: normal; padding: 0 var(--pad); }
+    .marquee ul { flex-wrap: wrap; }
+    .marquee ul[aria-hidden], .marquee.rev { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="forklift" viewBox="0 0 330 256" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M88 98 L100 24 Q101 15 110 14 L172 9"/>
+    <path d="M97 98 L107 32 Q108 25 115 24 L161 21 L164 98"/>
+    <path d="M172 214 V8 Q176.5 1 181 8 V98"/>
+    <path d="M187 98 V17 Q191.5 10 196 17 V98"/>
+    <rect x="166" y="98" width="68" height="62" rx="8"/>
+    <path d="M178 107 V151 M189 107 V151 M200 107 V151 M211 107 V151 M222 107 V151"/>
+    <path d="M168 160 V214 H232 V160"/>
+    <path d="M177 188 H196 M206 188 H223"/>
+    <path d="M212 214 L316 231 Q323 233 318 238 L224 223"/>
+    <path d="M168 214 V226 L295 250 Q304 250 300 244 L184 221"/>
+    <path d="M88 100 H52 Q40 102 38 116 L34 138 Q29 143 29 152"/>
+    <path d="M88 100 L84 150 H98"/>
+    <path d="M100 100 V148 M100 124 H164 M97 98 H164"/>
+    <rect x="112" y="104" width="30" height="13" rx="2"/>
+    <path d="M76 178 H92"/>
+    <path d="M112 98 V71 Q112 62 120 62 H127 V84 H141"/>
+    <path d="M151 98 L145 63 M136 58 L153 63"/>
+    <path d="M88 180 Q92 150 128 148 Q160 150 166 176"/>
+    <circle cx="128" cy="191" r="34"/><circle cx="128" cy="191" r="22"/><circle cx="128" cy="191" r="7"/>
+    <circle cx="52" cy="167" r="24"/><circle cx="52" cy="167" r="15"/><circle cx="52" cy="167" r="5"/>
+  </symbol>
+  <symbol id="pallet" viewBox="0 0 330 256" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M176 196 H30 Q18 197 20 208 H176"/>
+    <path d="M176 186 H60"/>
+    <circle cx="52" cy="220" r="9"/>
+    <rect x="176" y="92" width="76" height="118" rx="10"/>
+    <path d="M176 128 H252 M190 108 H238"/>
+    <rect x="192" y="146" width="44" height="34" rx="4"/>
+    <circle cx="222" cy="220" r="18"/><circle cx="222" cy="220" r="6"/>
+    <path d="M240 92 L276 38"/>
+    <path d="M262 26 Q282 22 296 40 Q284 50 266 44 Z"/>
+    <path d="M252 204 H314 V214 H252"/>
+    <path d="M254 150 Q298 150 302 200"/>
+    <circle cx="296" cy="226" r="8"/>
+  </symbol>
+  <symbol id="phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>
+  </symbol>
+  <symbol id="i-jh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2.5 16v-4l3-5H11v9M15 3.5V18h6.5"/><circle cx="6" cy="18" r="2.2"/><circle cx="12" cy="18" r="2.2"/>
+  </symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 2 5 14h6l-1 8 8-12h-6z"/>
+  </symbol>
+  <symbol id="i-used" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>
+  </symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 6h16M7 12h10M10 18h4"/>
+  </symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>
+  </symbol>
+  <symbol id="i-kg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.5 9h11L20 20H4z"/><circle cx="12" cy="6" r="3"/>
+  </symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>
+  </symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 6l12 12M18 8v10H8"/>
+  </symbol>
+</svg>
+
+<div class="progress" aria-hidden="true"></div>
+
+<!-- ιστός περονοφόρου: το φορτίο ανεβαίνει καθώς κατεβαίνει η σελίδα -->
+<div class="mast" aria-hidden="true">
+  <div class="lift">
+    <span class="where" id="where">ΑΡΧΗ</span>
+    <svg viewBox="0 0 96 58" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="14" y="16" width="36" height="28" rx="3" stroke="#fff" stroke-width="3" fill="#0a0a0a"/>
+      <path d="M14 30 H50 M32 16 V44" stroke="#fff" stroke-width="2"/>
+      <path d="M6 50 H58 V8" stroke="#ffd200" stroke-width="6"/>
+      <rect x="58" y="4" width="34" height="50" rx="4" fill="#ffd200"/>
+      <path d="M66 14 V44 M75 14 V44 M84 14 V44" stroke="#000" stroke-width="3"/>
+    </svg>
+  </div>
+</div>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="Περονοφόρα Ντατσόπουλος – αρχή σελίδας">
+      <svg viewBox="0 0 330 256" aria-hidden="true"><use href="#forklift"/></svg>
+      <b>ΠΕΡΟΝΟΦΟΡΑ</b>
+      <span>Π. &amp; Δ. Ντατσόπουλος Ο.Ε.</span>
+    </a>
+    <nav aria-label="Ενότητες">
+      <a href="#aggelies">Αγγελίες</a>
+      <a href="#anton">AntOn</a>
+      <a href="#metaxeirismena">Μεταχειρισμένα</a>
+      <a href="#epikoinonia">Επικοινωνία</a>
+    </nav>
+    <a class="call" href="tel:+306936898640"><svg aria-hidden="true"><use href="#phone"/></svg>693 6898640</a>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Γρήγορη πλοήγηση">
+  <a href="#aggelies"><svg aria-hidden="true"><use href="#i-jh"/></svg>Αγγελίες</a>
+  <a href="#anton"><svg aria-hidden="true"><use href="#i-bolt"/></svg>AntOn</a>
+  <a href="#metaxeirismena"><svg aria-hidden="true"><use href="#i-used"/></svg>Μεταχειρισμένα</a>
+  <a href="#epikoinonia"><svg aria-hidden="true"><use href="#phone"/></svg>Επικοινωνία</a>
+</nav>
+
+<main id="top">
+
+  <section class="hero" data-name="ΑΡΧΗ">
+    <svg class="stripes" viewBox="33 -3 55 45" preserveAspectRatio="xMaxYMin meet" aria-hidden="true">
+      <defs><clipPath id="corner"><polygon points="33,-3 88,-3 88,42"/></clipPath></defs>
+      <g clip-path="url(#corner)">
+        <g transform="translate(33 -3) rotate(39.29)" fill="#ffd200">
+          <rect x="-10" y="-1.7"  width="100" height="1.7"/>
+          <rect x="-10" y="-5.5"  width="100" height="2.2"/>
+          <rect x="-10" y="-10.1" width="100" height="3"/>
+          <rect x="-10" y="-15.7" width="100" height="4"/>
+          <rect x="-10" y="-22.7" width="100" height="5.4"/>
+          <rect x="-10" y="-40"   width="100" height="15.7"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="wrap copy">
+      <h1>ΠΕΡΟΝΟΦΟΡΑ <small>Π. &amp; Δ. ΝΤΑΤΣΟΠΟΥΛΟΣ Ο.Ε.</small></h1>
+      <p class="lead">Εμπορία περονοφόρων στην Αμαλιάδα. Γερμανικά Jungheinrich, η σειρά AntOn και μεταχειρισμένα μηχανήματα όλων των μαρκών.</p>
+      <div class="actions">
+        <a class="call" href="tel:+306936898640"><svg aria-hidden="true"><use href="#phone"/></svg>Καλέστε 693 6898640</a>
+        <a class="ghost" href="#aggelies">Δείτε τις αγγελίες</a>
+      </div>
+    </div>
+
+    <svg class="machine draw" viewBox="0 0 330 256" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path pathLength="1" d="M88 98 L100 24 Q101 15 110 14 L172 9"/>
+      <path pathLength="1" d="M97 98 L107 32 Q108 25 115 24 L161 21 L164 98"/>
+      <path pathLength="1" d="M172 214 V8 Q176.5 1 181 8 V98"/>
+      <path pathLength="1" d="M187 98 V17 Q191.5 10 196 17 V98"/>
+      <rect pathLength="1" x="166" y="98" width="68" height="62" rx="8"/>
+      <path pathLength="1" d="M178 107 V151 M189 107 V151 M200 107 V151 M211 107 V151 M222 107 V151"/>
+      <path pathLength="1" d="M168 160 V214 H232 V160"/>
+      <path pathLength="1" d="M177 188 H196 M206 188 H223"/>
+      <path pathLength="1" d="M212 214 L316 231 Q323 233 318 238 L224 223"/>
+      <path pathLength="1" d="M168 214 V226 L295 250 Q304 250 300 244 L184 221"/>
+      <path pathLength="1" d="M88 100 H52 Q40 102 38 116 L34 138 Q29 143 29 152"/>
+      <path pathLength="1" d="M88 100 L84 150 H98"/>
+      <path pathLength="1" d="M100 100 V148 M100 124 H164 M97 98 H164"/>
+      <rect pathLength="1" x="112" y="104" width="30" height="13" rx="2"/>
+      <path pathLength="1" d="M76 178 H92"/>
+      <path pathLength="1" d="M112 98 V71 Q112 62 120 62 H127 V84 H141"/>
+      <path pathLength="1" d="M151 98 L145 63 M136 58 L153 63"/>
+      <path pathLength="1" d="M88 180 Q92 150 128 148 Q160 150 166 176"/>
+      <circle pathLength="1" cx="128" cy="191" r="34"/><circle pathLength="1" cx="128" cy="191" r="22"/><circle pathLength="1" cx="128" cy="191" r="7"/>
+      <circle pathLength="1" cx="52" cy="167" r="24"/><circle pathLength="1" cx="52" cy="167" r="15"/><circle pathLength="1" cx="52" cy="167" r="5"/>
+    </svg>
+  </section>
+
+
+  <section id="aggelies" class="ads-sec" data-name="ΑΓΓΕΛΙΕΣ">
+    <div class="wrap">
+      <div class="search on-yellow">
+        <h2>ΒΡΕΙΤΕ ΤΟ ΜΗΧΑΝΗΜΑ ΣΑΣ</h2>
+        <label>
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" id="q" aria-label="Αναζήτηση αγγελιών" placeholder="Μάρκα ή μοντέλο, π.χ. Jungheinrich EFG" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="chips" id="chips" role="group" aria-label="Γρήγορη επιλογή">
+        <button type="button" data-g="all">Όλα</button>
+        <button type="button" data-g="Jungheinrich">Jungheinrich</button>
+        <button type="button" data-g="AntOn">AntOn</button>
+        <button type="button" data-g="used">Μεταχειρισμένα</button>
+      </div>
+
+      <div class="ads">
+        <div class="tools">
+          <span class="count" id="count" aria-live="polite"></span>
+          <button type="button" class="f-toggle" id="ftoggle" aria-expanded="false" aria-controls="filters"><svg aria-hidden="true"><use href="#i-filter"/></svg>Φίλτρα<b id="fn"></b></button>
+          <select id="sort" aria-label="Ταξινόμηση">
+            <option value="def">Ταξινόμηση: προτεινόμενα</option>
+            <option value="kg-asc">Ανυψωτική ικανότητα: μικρότερη πρώτα</option>
+            <option value="kg-desc">Ανυψωτική ικανότητα: μεγαλύτερη πρώτα</option>
+            <option value="brand">Μάρκα: Α–Ω</option>
+          </select>
+        </div>
+
+        <form class="filters" id="filters" aria-label="Φίλτρα αγγελιών">
+          <div class="f-head"><b>ΦΙΛΤΡΑ</b><button type="button" id="fclose" aria-label="Κλείσιμο φίλτρων">×</button></div>
+          <fieldset>
+            <legend>ΜΑΡΚΑ</legend>
+            <div id="f-brand"></div>
+          </fieldset>
+          <fieldset>
+            <legend>ΚΑΤΗΓΟΡΙΑ</legend>
+            <label class="chk"><input type="checkbox" name="type" value="fork">Περονοφόρο</label>
+            <label class="chk"><input type="checkbox" name="type" value="pallet">Παλετοφόρο</label>
+          </fieldset>
+          <fieldset>
+            <legend>ΚΙΝΗΣΗ</legend>
+            <label class="chk"><input type="checkbox" name="power" value="el">Ηλεκτρικό</label>
+            <label class="chk"><input type="checkbox" name="power" value="diesel">Πετρέλαιο</label>
+          </fieldset>
+          <fieldset>
+            <legend>ΑΝΥΨΩΤΙΚΗ ΙΚΑΝΟΤΗΤΑ</legend>
+            <div class="kgrow"><label for="kg">Τουλάχιστον</label><output id="kgout" for="kg">Όλες</output></div>
+            <input type="range" id="kg" min="0" max="3500" step="500" value="0">
+          </fieldset>
+          <div class="f-foot">
+            <button type="button" class="clear" id="clear">Καθαρισμός<span class="w"> φίλτρων</span></button>
+            <button type="button" class="apply" id="apply"></button>
+          </div>
+        </form>
+
+        <div class="res">
+          <p class="m-count" id="count2"></p>
+          <ul class="list" id="list"></ul>
+          <div class="ad-more on-yellow">
+            <div><b>ΚΑΙ ΠΟΛΛΑ ΑΛΛΑ ΜΟΝΤΕΛΑ</b><span>Δεν βλέπετε αυτό που ψάχνετε; Ρωτήστε μας.</span></div>
+            <a class="call" href="tel:+306936898640"><svg aria-hidden="true"><use href="#phone"/></svg>693 6898640</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="anton" class="anton-sec" data-name="ANTON">
+    <div class="anton on-yellow">
+      <div class="wrap">
+        <h2 class="reveal">ANTON</h2>
+        <div class="cols">
+          <div class="reveal">
+            <p class="by">AntOn by Jungheinrich</p>
+            <p class="lead">Η οικονομική σειρά με την υπογραφή της Jungheinrich. Ηλεκτρικά μηχανήματα με μπαταρία λιθίου, κατασκευασμένα στην Κίνα.</p>
+            <a class="call" href="tel:+306936898640"><svg aria-hidden="true"><use href="#phone"/></svg>Ρωτήστε για τα AntOn</a>
+          </div>
+          <div class="reveal" style="--d:.12s">
+            <div class="facts">
+              <div class="fact"><b>2–3,5 t</b><span>Ηλεκτρικά περονοφόρα λιθίου</span></div>
+              <div class="fact"><b>1,5 t</b><span>Ηλεκτρικό παλετοφόρο λιθίου</span></div>
+              <div class="fact"><b>Li-ion</b><span>Χωρίς συντήρηση μπαταρίας, με γρήγορη φόρτιση</span></div>
+            </div>
+            <img loading="lazy" decoding="async" src="images/anton.jpg" alt="Περονοφόρο AntOn" onerror="this.remove()">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="metaxeirismena" class="used" data-name="ΜΕΤΑΧΕΙΡΙΣΜΕΝΑ">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2 style="grid-column:1/-1">ΜΕΤΑΧΕΙ&shy;ΡΙΣΜΕΝΑ</h2>
+        <p class="lead" style="grid-column:1/-1">Σε μεταχειρισμένα έχουμε όλες τις μάρκες.</p>
+      </div>
+    </div>
+    <div class="marquee">
+      <ul><li>TOYOTA</li><li>TCM</li><li>MITSUBISHI</li><li>NISSAN</li><li>UNICARRIERS</li><li>SUMITOMO</li></ul>
+      <ul aria-hidden="true"><li>TOYOTA</li><li>TCM</li><li>MITSUBISHI</li><li>NISSAN</li><li>UNICARRIERS</li><li>SUMITOMO</li></ul>
+    </div>
+    <div class="marquee rev" aria-hidden="true">
+      <ul><li>SUMITOMO</li><li>NISSAN</li><li>TCM</li><li>UNICARRIERS</li><li>TOYOTA</li><li>MITSUBISHI</li></ul>
+      <ul><li>SUMITOMO</li><li>NISSAN</li><li>TCM</li><li>UNICARRIERS</li><li>TOYOTA</li><li>MITSUBISHI</li></ul>
+    </div>
+    <div class="wrap">
+      <div class="after reveal">
+        <p class="lead">Δεν βλέπετε τη μάρκα που θέλετε; Πείτε μας τι ψάχνετε και θα σας το βρούμε.</p>
+        <a class="call" href="tel:+306936898640"><svg aria-hidden="true"><use href="#phone"/></svg>693 6898640</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="epikoinonia" class="contact" data-name="ΕΠΙΚΟΙΝΩΝΙΑ">
+    <div class="wrap">
+      <h2 class="reveal">ΕΠΙΚΟΙΝΩΝΙΑ</h2>
+      <a class="bigphone reveal" href="tel:+306936898640" aria-label="Κλήση στο κινητό 693 6898640">693 6898640</a>
+      <div class="cards reveal">
+        <a class="c" href="tel:+302622028422"><span>Τηλέφωνο</span><b>26220 28422</b><em>Κλήση</em></a>
+        <div><span>Fax</span><b>26220 22002</b></div>
+        <a class="c" href="https://www.google.com/maps/search/?api=1&query=%CE%A4%CE%AD%CF%81%CE%BC%CE%B1+%CE%9F%CE%BB%CF%85%CE%BC%CF%80%CE%AF%CE%B1%CF%82+%CE%91%CE%BC%CE%B1%CE%BB%CE%B9%CE%AC%CE%B4%CE%B1" target="_blank" rel="noopener"><span>Διεύθυνση</span><b>Τέρμα Ολυμπίας, Αμαλιάδα</b><em>Άνοιγμα στον χάρτη</em></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Π. &amp; Δ. Ντατσόπουλος Ο.Ε. – Περονοφόρα, Αμαλιάδα</span>
+    <span>Φωτογραφίες από Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Jungheinrich_forklift_in_Moscow_02.jpg">Stolbovsky</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:JungHeinrich_forklift_in_Dnipro.jpg">Alex Blokha</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Jungheinrich_forklift_in_a_builders_hardware_store_in_Girona.jpg">Marc Auledas Noguera</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Περικομμένες.</span>
+    <span>Οι ονομασίες Jungheinrich, AntOn, Toyota, TCM, Mitsubishi, Nissan, UniCarriers και Sumitomo ανήκουν στους κατόχους τους.</span>
+  </div>
+</footer>
+
+<div class="f-back" id="fback"></div>
+
+<dialog class="sheet" id="ad" aria-label="Αγγελία">
+  <button type="button" class="x" id="adx" aria-label="Κλείσιμο">×</button>
+  <div class="d" id="adbody"></div>
+</dialog>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* --- εμφάνιση στο σκρολάρισμα --- */
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    els.forEach(function (e) { io.observe(e); });
+  } else { els.forEach(function (e) { e.classList.add('in'); }); }
+
+  /* --- πρόοδος σελίδας: ο ιστός σηκώνει το φορτίο, το μενού δείχνει την ενότητα --- */
+  var secs = [].slice.call(document.querySelectorAll('main section[data-name]'));
+  var where = document.getElementById('where');
+  var links = [].slice.call(document.querySelectorAll('nav a'));
+  var tabs = document.querySelector('.tabs'), lastTab = null;
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var max = root.scrollHeight - innerHeight;
+    root.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
+    var mid = innerHeight * 0.45, cur = secs[0];
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= mid) cur = s; });
+    if (where.textContent !== cur.dataset.name) where.textContent = cur.dataset.name;
+    links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + cur.id); });
+    var t = tabs.querySelector('a.on');
+    if (t && t !== lastTab) { lastTab = t; tabs.scrollLeft = t.offsetLeft - (tabs.clientWidth - t.offsetWidth) / 2; }
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  /* --- αγγελίες ---
+     Για νέα αγγελία προσθέστε μια γραμμή στον πίνακα. Υποχρεωτικά: id, brand, model.
+     Προαιρετικά: type ('fork' ή 'pallet'), power ('el' ή 'diesel'), volt, batt, kgMin, kg,
+     year, hours (ώρες λειτουργίας), price (σε €), used (true), img, pos, demo (true = ενδεικτική φωτογραφία), text.
+     Ό,τι λείπει απλώς δεν εμφανίζεται· χωρίς price γράφει «Ρωτήστε τιμή». */
+  var ads = [
+    { id: 'dfg-320', brand: 'Jungheinrich', model: 'DFG 320', type: 'fork', power: 'diesel', kg: 2000, year: '2020 έως σήμερα',
+      img: 'images/dfg-320.jpg', pos: '100% 50%', demo: true, text: 'Πετρελαιοκίνητο περονοφόρο για δουλειά σε εξωτερικό χώρο.' },
+    { id: 'efg-215', brand: 'Jungheinrich', model: 'EFG 215', type: 'fork', power: 'el', volt: 48, kg: 1500, year: 'Όλες οι χρονολογίες',
+      img: 'images/efg.jpg', pos: '50% 62%', demo: true, text: 'Ηλεκτρικό τρίτροχο, ευέλικτο σε αποθήκη και στενούς χώρους.' },
+    { id: 'efg-220', brand: 'Jungheinrich', model: 'EFG 220', type: 'fork', power: 'el', volt: 48, kg: 2000, year: 'Όλες οι χρονολογίες',
+      img: 'images/jungheinrich-apothiki.jpg', pos: '50% 58%', demo: true, text: 'Ηλεκτρικό τρίτροχο, ευέλικτο σε αποθήκη και στενούς χώρους.' },
+    { id: 'ere', brand: 'Jungheinrich', model: 'ERE', type: 'pallet', power: 'el', volt: 24, kgMin: 2000, kg: 3000,
+      text: 'Τα μικρότερα της γκάμας: ηλεκτρικά παλετοφόρα με πλατφόρμα οδηγού. Όλη η σειρά.' },
+    { id: 'anton-peronoforo', brand: 'AntOn', model: 'Περονοφόρο λιθίου', type: 'fork', power: 'el', batt: 'λιθίου', kgMin: 2000, kg: 3500,
+      text: 'AntOn by Jungheinrich: η οικονομική σειρά με την υπογραφή της Jungheinrich. Χωρίς συντήρηση μπαταρίας, με γρήγορη φόρτιση.' },
+    { id: 'anton-paletoforo', brand: 'AntOn', model: 'Παλετοφόρο λιθίου', type: 'pallet', power: 'el', batt: 'λιθίου', kg: 1500,
+      text: 'AntOn by Jungheinrich: ηλεκτρικό παλετοφόρο με μπαταρία λιθίου.' }
+  ].concat(['Toyota', 'TCM', 'Mitsubishi', 'Nissan', 'UniCarriers', 'Sumitomo'].map(function (b) {
+    return { id: 'metaxeirismena-' + b.toLowerCase(), brand: b, model: 'μεταχειρισμένα', used: true,
+             text: 'Μεταχειρισμένα μηχανήματα ' + b + ', σε όλες τις κατηγορίες. Πείτε μας τι ψάχνετε και θα σας το βρούμε.' };
+  }));
+
+  var T = { fork: 'Περονοφόρο', pallet: 'Παλετοφόρο' }, P = { el: 'Ηλεκτρικό', diesel: 'Πετρέλαιο' };
+  var $ = function (id) { return document.getElementById(id); };
+  var q = $('q'), kg = $('kg'), kgout = $('kgout'), sort = $('sort'), list = $('list'), count = $('count');
+  var form = $('filters'), ftoggle = $('ftoggle'), dlg = $('ad'), dbody = $('adbody');
+  var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  var norm = function (s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ς/g, 'σ'); };
+  function kgText(a) { return a.kg ? (a.kgMin ? fmt(a.kgMin) + '–' : '') + fmt(a.kg) + ' kg' : ''; }
+  function powerText(a) { return a.power ? P[a.power] + (a.batt ? ' ' + a.batt : '') + (a.volt ? ' ' + a.volt + ' V' : '') : ''; }
+  function priceText(a) { return a.price ? fmt(a.price) + ' €' : 'Ρωτήστε τιμή'; }
+  function title(a) { return a.brand + ' ' + a.model; }
+  function spec(icon, t) { return t ? '<span><svg aria-hidden="true"><use href="#' + icon + '"/></svg>' + t + '</span>' : ''; }
+  function pic(a) {
+    return '<div class="pic">' + (a.img
+      ? '<img loading="lazy" decoding="async" src="' + a.img + '" alt="' + title(a) + '"' + (a.pos ? ' style="object-position:' + a.pos + '"' : '') + '>' +
+        (a.demo ? '<span class="note">Ενδεικτική φωτογραφία</span>' : '')
+      : '<svg class="ph" viewBox="0 0 330 256" aria-hidden="true"><use href="#' + (a.type === 'pallet' ? 'pallet' : 'forklift') + '"/></svg>') +
+      (a.used ? '<span class="badge">Μεταχειρισμένα</span>' : '') + '</div>';
+  }
+  function row(a, i) {
+    return '<li style="animation-delay:' + (i * 0.04) + 's"><a class="ad" href="#ad-' + a.id + '">' + pic(a) +
+      '<div class="body"><div class="t"><em>' + a.brand + '</em> ' + a.model + '</div>' + (a.text ? '<div class="sub">' + a.text + '</div>' : '') +
+      '<div class="specs">' + spec('i-cal', a.year) + spec('i-clock', a.hours ? fmt(a.hours) + ' ώρες' : '') + spec(a.power === 'diesel' ? 'i-drop' : 'i-bolt', powerText(a)) +
+      spec('i-kg', kgText(a)) + (a.type ? '' : spec('i-jh', 'Όλες οι κατηγορίες')) + spec('i-pin', 'Αμαλιάδα') + '</div></div>' +
+      '<div class="side"><span class="price">' + priceText(a) + '</span><span class="more">Λεπτομέρειες<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></span></div></a></li>';
+  }
+
+  ads.forEach(function (a) { a._s = norm([a.brand, a.model, T[a.type] || '', P[a.power] || '', a.used ? 'μεταχειρισμένο' : '', a.text || ''].join(' ')); });
+  var brands = [];
+  ads.forEach(function (a) { if (brands.indexOf(a.brand) < 0) brands.push(a.brand); });
+  $('f-brand').innerHTML = brands.map(function (b) {
+    return '<label class="chk"><input type="checkbox" name="brand" value="' + b + '">' + b + '<i>' + ads.filter(function (a) { return a.brand === b; }).length + '</i></label>';
+  }).join('');
+  if (ads.some(function (a) { return a.price; })) {
+    sort.insertAdjacentHTML('beforeend', '<option value="price-asc">Τιμή: φθηνότερα πρώτα</option><option value="price-desc">Τιμή: ακριβότερα πρώτα</option>');
+  }
+
+  /* γρήγορες επιλογές (κινητό): απλώς τσεκάρουν τις αντίστοιχες μάρκες στα φίλτρα */
+  var chips = $('chips'), groups = { all: [], used: brands.filter(function (b) { return ads.every(function (a) { return a.brand !== b || a.used; }); }) };
+  brands.forEach(function (b) { groups[b] = [b]; });
+  chips.addEventListener('click', function (e) {
+    var g = e.target.dataset && groups[e.target.dataset.g];
+    if (!g) return;
+    [].forEach.call(form.querySelectorAll('input[name=brand]'), function (i) { i.checked = g.indexOf(i.value) >= 0; });
+    update();
+  });
+  function sheet(open) {
+    form.classList.toggle('open', open);
+    root.classList.toggle('f-open', open);
+    ftoggle.setAttribute('aria-expanded', open);
+  }
+
+  function checked(name) { return [].map.call(form.querySelectorAll('input[name=' + name + ']:checked'), function (i) { return i.value; }); }
+  /* όσα στοιχεία δεν ορίζει μια αγγελία (π.χ. «όλες οι κατηγορίες») δεν την αποκλείουν από το φίλτρο */
+  function pass(sel, v) { return !sel.length || v == null || sel.indexOf(v) >= 0; }
+  function update() {
+    var b = checked('brand'), t = checked('type'), p = checked('power'), min = +kg.value, s = norm(q.value.trim()), so = sort.value;
+    kgout.textContent = min ? fmt(min) + ' kg' : 'Όλες';
+    kg.style.setProperty('--fill', (min / kg.max * 100) + '%');
+    var hits = ads.filter(function (a) {
+      return pass(b, a.brand) && pass(t, a.type) && pass(p, a.power) && (!min || !a.kg || a.kg >= min) && (!s || a._s.indexOf(s) >= 0);
+    });
+    if (so === 'brand') hits.sort(function (x, y) { return x.brand.localeCompare(y.brand, 'el'); });
+    else if (so !== 'def') {
+      var k = so.split('-')[0], dir = so.split('-')[1] === 'desc' ? -1 : 1;
+      hits.sort(function (x, y) { var u = x[k] == null, v = y[k] == null; return u || v ? u - v : (x[k] - y[k]) * dir; });
+    }
+    var n = hits.length, word = n === 1 ? 'αγγελία' : 'αγγελίες', key = b.slice().sort().join('|');
+    count.innerHTML = $('count2').innerHTML = '<b>' + n + '</b> ' + word;
+    $('apply').textContent = n ? 'Δείτε ' + n + ' ' + word : 'Καμία αγγελία';
+    $('fn').textContent = (b.length + t.length + p.length + (min ? 1 : 0)) || '';
+    [].forEach.call(chips.children, function (c) { c.setAttribute('aria-pressed', groups[c.dataset.g].slice().sort().join('|') === key); });
+    list.innerHTML = hits.length ? hits.map(row).join('')
+      : '<li class="empty"><b>Καμία αγγελία με αυτά τα κριτήρια</b><p>Αλλάξτε τα φίλτρα ή καλέστε μας: έχουμε και πολλά άλλα μοντέλα.</p></li>';
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  q.addEventListener('input', update);
+  sort.addEventListener('change', update);
+  $('clear').addEventListener('click', function () { form.reset(); q.value = ''; update(); });
+  ftoggle.addEventListener('click', function () { sheet(true); });
+  ['fclose', 'fback', 'apply'].forEach(function (id) { $(id).addEventListener('click', function () { sheet(false); }); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') sheet(false); });
+  matchMedia('(min-width: 961px)').addEventListener('change', function () { sheet(false); });
+  update();
+
+  /* --- καρτέλα αγγελίας: ανοίγει με #ad-<id>, ώστε κάθε αγγελία να έχει δικό της σύνδεσμο --- */
+  function show(a) {
+    var rows = [['Μάρκα', a.brand], ['Μοντέλο', a.used ? '' : a.model], ['Κατηγορία', a.type ? T[a.type] : 'Όλες οι κατηγορίες'], ['Κίνηση', P[a.power]],
+      ['Μπαταρία', a.batt ? 'Λιθίου (Li-ion)' : ''], ['Τάση', a.volt ? a.volt + ' V' : ''], ['Ανυψωτική ικανότητα', kgText(a)], ['Χρονολογία', a.year],
+      ['Ώρες λειτουργίας', a.hours ? fmt(a.hours) : ''], ['Κατάσταση', a.used ? 'Μεταχειρισμένο' : ''], ['Τοποθεσία', 'Τέρμα Ολυμπίας, Αμαλιάδα']];
+    dbody.innerHTML = pic(a) + '<div class="d-in"><span class="kicker">' + (a.used ? 'Μεταχειρισμένα' : a.brand) + '</span><h3>' + (a.used ? a.brand : a.model) + '</h3>' +
+      '<div class="price">' + priceText(a) + '</div>' + (a.text ? '<p>' + a.text + '</p>' : '') +
+      '<dl>' + rows.map(function (r) { return r[1] ? '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>' : ''; }).join('') + '</dl>' +
+      '<div class="d-act"><a class="call" href="tel:+306936898640"><svg aria-hidden="true"><use href="#phone"/></svg>693 6898640</a>' +
+      '<a class="ghost" href="tel:+302622028422">26220 28422</a></div></div>';
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+  }
+  function route() {
+    var m = /^#ad-(.+)$/.exec(location.hash), a = m && ads.filter(function (x) { return x.id === m[1]; })[0];
+    if (a) show(a); else if (dlg.open) dlg.close();
+  }
+  dlg.addEventListener('close', function () {
+    if (/^#ad-/.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search + '#aggelies'); } catch (e) {} }
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  $('adx').addEventListener('click', function () { dlg.close(); });
+  addEventListener('hashchange', route);
+  route();
+
+})();
+</script>
+
+</body>
+</html>

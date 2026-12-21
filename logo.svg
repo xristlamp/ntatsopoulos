@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 256" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- overhead guard -->
+  <path d="M88 98 L100 24 Q101 15 110 14 L172 9"/>
+  <path d="M97 98 L107 32 Q108 25 115 24 L161 21 L164 98"/>
+  <!-- mast -->
+  <path d="M172 214 V8 Q176.5 1 181 8 V98"/>
+  <path d="M187 98 V17 Q191.5 10 196 17 V98"/>
+  <!-- load backrest -->
+  <rect x="166" y="98" width="68" height="62" rx="8"/>
+  <path d="M178 107 V151 M189 107 V151 M200 107 V151 M211 107 V151 M222 107 V151"/>
+  <!-- carriage -->
+  <path d="M168 160 V214 H232 V160"/>
+  <path d="M177 188 H196 M206 188 H223"/>
+  <!-- forks -->
+  <path d="M212 214 L316 231 Q323 233 318 238 L224 223"/>
+  <path d="M168 214 V226 L295 250 Q304 250 300 244 L184 221"/>
+  <!-- body -->
+  <path d="M88 100 H52 Q40 102 38 116 L34 138 Q29 143 29 152"/>
+  <path d="M88 100 L84 150 H98"/>
+  <path d="M100 100 V148 M100 124 H164 M97 98 H164"/>
+  <rect x="112" y="104" width="30" height="13" rx="2"/>
+  <path d="M76 178 H92"/>
+  <!-- seat and steering -->
+  <path d="M112 98 V71 Q112 62 120 62 H127 V84 H141"/>
+  <path d="M151 98 L145 63 M136 58 L153 63"/>
+  <!-- front wheel -->
+  <path d="M88 180 Q92 150 128 148 Q160 150 166 176"/>
+  <circle cx="128" cy="191" r="34"/>
+  <circle cx="128" cy="191" r="22"/>
+  <circle cx="128" cy="191" r="7"/>
+  <!-- rear wheel -->
+  <circle cx="52" cy="167" r="24"/>
+  <circle cx="52" cy="167" r="15"/>
+  <circle cx="52" cy="167" r="5"/>
+</svg>

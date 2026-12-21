@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Κάρτα – Π. &amp; Δ. Ντατσόπουλος Ο.Ε.</title>
+<style>
+  /* Κάρτα 85 × 55 mm, με 3 mm ξάκρισμα (bleed) γύρω γύρω: σελίδα 91 × 61 mm */
+  @page { size: 91mm 61mm; margin: 0; }
+
+  :root {
+    --u: min(1vw, 8.5px);          /* 1 "mm" στην οθόνη */
+    --black: #000;
+    --yellow: #ffd200;
+    --white: #fff;
+    --steel: #9a9a9a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #d9d9d6;
+    font-family: Bahnschrift, "DIN Alternate", "Arial Narrow", "Segoe UI", sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    gap: calc(var(--u) * 4); padding: calc(var(--u) * 4) 0;
+  }
+
+  .sheet {
+    position: relative;
+    width: calc(var(--u) * 91); height: calc(var(--u) * 61);
+    overflow: hidden; flex: none;
+    clip-path: inset(calc(var(--u) * 3) round calc(var(--u) * 1));   /* στην οθόνη φαίνεται κομμένη */
+    margin: calc(var(--u) * -3);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .sheet > svg.bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .trim { position: absolute; inset: calc(var(--u) * 3); }
+
+  /* ---------- Μπροστά ---------- */
+  .front .logo {
+    position: absolute; left: calc(var(--u) * 5); top: calc(var(--u) * 3.4);
+    width: calc(var(--u) * 20); color: var(--white);
+  }
+  .front .trade {
+    position: absolute; left: calc(var(--u) * 5); top: calc(var(--u) * 19.6);
+    font-size: calc(var(--u) * 8.6); line-height: 1; font-weight: 700;
+    font-stretch: 78%; letter-spacing: 0.035em; color: var(--yellow);
+  }
+  .front .name {
+    position: absolute; left: calc(var(--u) * 5.1); top: calc(var(--u) * 29.9);
+    font-size: calc(var(--u) * 4.1); line-height: 1; font-weight: 600;
+    font-stretch: 85%; letter-spacing: 0.03em; color: var(--white); white-space: nowrap;
+  }
+  .front .services {
+    position: absolute; left: calc(var(--u) * 5.1); top: calc(var(--u) * 35.6);
+    font-size: calc(var(--u) * 2.75); line-height: 1; font-weight: 600;
+    font-stretch: 85%; letter-spacing: 0.02em; color: var(--yellow); white-space: nowrap;
+  }
+  .front .services i { font-style: normal; color: var(--white); margin: 0 0.35em; }
+  .front .contact {
+    position: absolute; left: calc(var(--u) * 5.1); right: calc(var(--u) * 5); top: calc(var(--u) * 41);
+    height: calc(var(--u) * 14);
+    display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 1.3);
+    color: var(--black);
+  }
+  .front .address {
+    font-size: calc(var(--u) * 3.5); line-height: 1; font-weight: 700;
+    font-stretch: 88%; letter-spacing: 0.05em;
+  }
+  .front .phones {
+    display: flex; justify-content: space-between;
+    font-size: calc(var(--u) * 3.05); line-height: 1; font-weight: 600; font-stretch: 88%;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .front .phones span { font-weight: 400; color: #444; margin-right: 0.25em; }
+
+  /* ---------- Πίσω ---------- */
+  .back .logo {
+    position: absolute; left: calc(var(--u) * 7); top: calc(var(--u) * 6);
+    width: calc(var(--u) * 34); color: var(--black);
+  }
+  .back .trade {
+    position: absolute; left: calc(var(--u) * 7); top: calc(var(--u) * 38.6);
+    font-size: calc(var(--u) * 5); line-height: 1; font-weight: 700;
+    font-stretch: 78%; letter-spacing: 0.3em; color: var(--black);
+  }
+  /* ΠΡΟΣΩΡΙΝΟ QR: να αντικατασταθεί με το πραγματικό της ιστοσελίδας πριν την εκτύπωση */
+  .back .qr { right: calc(var(--u)*7); position: absolute; top: calc(var(--u)*8); width: calc(var(--u)*23); background: #fff; color: #000; border-radius: calc(var(--u)*1.6); padding: calc(var(--u)*2) calc(var(--u)*2) calc(var(--u)*1.4); text-align: center; }
+  .back .qr svg { display: block; width: 100%; }
+  .back .qr span { display: block; margin-top: calc(var(--u)*1.1); font-size: calc(var(--u)*2.1); line-height: 1; font-weight: 600; letter-spacing: .04em; }
+
+  @media print {
+    :root { --u: 1mm; }
+    body { display: block; background: none; padding: 0; }
+    .sheet { clip-path: none; margin: 0; page-break-after: always; break-after: page; }
+    .sheet:last-child { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="forklift" viewBox="0 0 330 256" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M88 98 L100 24 Q101 15 110 14 L172 9"/>
+    <path d="M97 98 L107 32 Q108 25 115 24 L161 21 L164 98"/>
+    <path d="M172 214 V8 Q176.5 1 181 8 V98"/>
+    <path d="M187 98 V17 Q191.5 10 196 17 V98"/>
+    <rect x="166" y="98" width="68" height="62" rx="8"/>
+    <path d="M178 107 V151 M189 107 V151 M200 107 V151 M211 107 V151 M222 107 V151"/>
+    <path d="M168 160 V214 H232 V160"/>
+    <path d="M177 188 H196 M206 188 H223"/>
+    <path d="M212 214 L316 231 Q323 233 318 238 L224 223"/>
+    <path d="M168 214 V226 L295 250 Q304 250 300 244 L184 221"/>
+    <path d="M88 100 H52 Q40 102 38 116 L34 138 Q29 143 29 152"/>
+    <path d="M88 100 L84 150 H98"/>
+    <path d="M100 100 V148 M100 124 H164 M97 98 H164"/>
+    <rect x="112" y="104" width="30" height="13" rx="2"/>
+    <path d="M76 178 H92"/>
+    <path d="M112 98 V71 Q112 62 120 62 H127 V84 H141"/>
+    <path d="M151 98 L145 63 M136 58 L153 63"/>
+    <path d="M88 180 Q92 150 128 148 Q160 150 166 176"/>
+    <circle cx="128" cy="191" r="34"/>
+    <circle cx="128" cy="191" r="22"/>
+    <circle cx="128" cy="191" r="7"/>
+    <circle cx="52" cy="167" r="24"/>
+    <circle cx="52" cy="167" r="15"/>
+    <circle cx="52" cy="167" r="5"/>
+  </symbol>
+</svg>
+
+<!-- ΜΠΡΟΣΤΙΝΗ ΟΨΗ -->
+<section class="sheet front">
+  <svg class="bg" viewBox="-3 -3 91 61" preserveAspectRatio="none" aria-hidden="true">
+    <defs><clipPath id="corner"><polygon points="33,-3 88,-3 88,42"/></clipPath></defs>
+    <rect x="-3" y="-3" width="91" height="61" fill="#000"/>
+    <g clip-path="url(#corner)">
+      <g transform="translate(33 -3) rotate(39.29)" fill="#ffd200">
+        <rect x="-10" y="-1.7"  width="100" height="1.7"/>
+        <rect x="-10" y="-5.5"  width="100" height="2.2"/>
+        <rect x="-10" y="-10.1" width="100" height="3"/>
+        <rect x="-10" y="-15.7" width="100" height="4"/>
+        <rect x="-10" y="-22.7" width="100" height="5.4"/>
+        <rect x="-10" y="-40"   width="100" height="15.7"/>
+      </g>
+    </g>
+    <rect x="-3" y="41" width="91" height="17" fill="#fff"/>
+  </svg>
+  <div class="trim">
+    <svg class="logo" viewBox="0 0 330 256" role="img" aria-label="Σήμα εταιρείας: περονοφόρο"><use href="#forklift"/></svg>
+    <div class="trade">ΠΕΡΟΝΟΦΟΡΑ</div>
+    <div class="name">Π. &amp; Δ. ΝΤΑΤΣΟΠΟΥΛΟΣ Ο.Ε.</div>
+    <div class="services">Πωλήσεις<i>·</i>Ενοικιάσεις<i>·</i>Ανταλλακτικά<i>·</i>Τεχνική υποστήριξη</div>
+    <div class="contact">
+      <div class="address">ΤΕΡΜΑ ΟΛΥΜΠΙΑΣ, ΑΜΑΛΙΑΔΑ</div>
+      <div class="phones">
+        <div><span>Τηλ.</span>26220 28422</div>
+        <div><span>Fax</span>26220 22002</div>
+        <div><span>Κιν.</span>693 6898640</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ΠΙΣΩ ΟΨΗ -->
+<section class="sheet back">
+  <svg class="bg" viewBox="-3 -3 91 61" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <pattern id="hazard" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-50.71)">
+        <rect width="3" height="6" fill="#000"/>
+      </pattern>
+    </defs>
+    <rect x="-3" y="-3" width="91" height="61" fill="#ffd200"/>
+    <rect x="-3" y="48.5" width="91" height="9.5" fill="url(#hazard)"/>
+  </svg>
+  <div class="trim">
+    <svg class="logo" viewBox="0 0 330 256" role="img" aria-label="Σήμα εταιρείας: περονοφόρο"><use href="#forklift"/></svg>
+    <div class="trade">ΠΕΡΟΝΟΦΟΡΑ</div>
+    <div class="qr"><svg viewBox="0 0 25 25" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM12 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM24 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM24 13h1v1h-1zM0 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM23 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1z" fill="#000"/></svg><span>Ιστοσελίδα</span></div>
+  </div>
+</section>
+
+</body>
+</html>

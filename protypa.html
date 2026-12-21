@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Πρότυπα κάρτας – Π. &amp; Δ. Ντατσόπουλος Ο.Ε.</title>
+<link rel="icon" href="logo.svg">
+<style>
+  @page { size: A4 portrait; margin: 11mm 12mm; }
+  :root { --u: clamp(1.9px, 0.52vw, 3.7px); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #e4e5e7; color: #16181b;
+    font-family: Bahnschrift, "DIN Alternate", "Arial Narrow", "Segoe UI", sans-serif;
+    padding: 28px 12px 60px;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  header.top { max-width: 1320px; margin: 0 auto 26px; }
+  header.top h1 { font-size: clamp(26px, 4vw, 44px); font-stretch: 80%; letter-spacing: .01em; line-height: 1.05; }
+  header.top p { margin-top: 8px; font-size: 16px; line-height: 1.45; max-width: 62ch; color: #3c4046; }
+  header.top p b { color: #16181b; }
+
+  section.layout { max-width: 1320px; margin: 0 auto 44px; }
+  section.layout h2 { font-size: 26px; font-stretch: 82%; display: flex; align-items: baseline; gap: 12px; }
+  section.layout h2 span { background: #16181b; color: #fff; padding: 2px 10px 1px; border-radius: 4px; }
+  section.layout > p { margin: 4px 0 16px; font-size: 15px; color: #3c4046; }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, calc(var(--u) * 174));
+    justify-content: center; gap: 22px 28px;
+  }
+  figure { break-inside: avoid; }
+  figure .pair { display: flex; gap: calc(var(--u) * 4); }
+  figcaption { margin-top: 7px; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+  figcaption b { font-size: 15px; background: #fff; border: 1px solid #b9bcc1; border-radius: 4px; padding: 1px 7px 0; }
+  figcaption i { font-style: normal; display: inline-flex; gap: 3px; margin-left: auto; }
+  figcaption i u { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.25); }
+
+  /* ---------- Κάρτα 85 × 55 ---------- */
+  .card {
+    position: relative; flex: none; overflow: hidden;
+    width: calc(var(--u) * 85); height: calc(var(--u) * 55);
+    border-radius: calc(var(--u) * 1); box-shadow: 0 2px 8px rgba(0,0,0,.22);
+    line-height: 1; white-space: nowrap;
+  }
+  .card > * { position: absolute; }
+  .card svg.bg { inset: 0; width: 100%; height: 100%; }
+  .card .logo { fill: none; }
+  .f-bg { fill: var(--bg); } .f-ac { fill: var(--ac); } .f-pp { fill: var(--pp); }
+  .trade { font-weight: 700; font-stretch: 78%; letter-spacing: .035em; }
+  .name  { font-weight: 600; font-stretch: 85%; letter-spacing: .03em; }
+  .serv  { font-weight: 600; font-stretch: 85%; letter-spacing: .02em; }
+  .serv i { font-style: normal; margin: 0 .35em; }
+  .addr  { font-weight: 700; font-stretch: 88%; letter-spacing: .05em; }
+  .ph    { font-weight: 600; font-stretch: 88%; font-variant-numeric: tabular-nums; }
+  .ph span { font-weight: 400; opacity: .7; margin-right: .3em; }
+  .hz { background: repeating-linear-gradient(-50deg, var(--h1) 0 calc(var(--u) * 3), var(--h2) calc(var(--u) * 3) calc(var(--u) * 6)); }
+
+  /* Α – Λωρίδες */
+  .A.f { background: var(--bg); }
+  .A.f .logo { left: calc(var(--u)*5); top: calc(var(--u)*3.4); width: calc(var(--u)*20); color: var(--ink); }
+  .A.f .trade { left: calc(var(--u)*5); top: calc(var(--u)*19.6); font-size: calc(var(--u)*8.6); color: var(--ac); }
+  .A.f .name { left: calc(var(--u)*5.1); top: calc(var(--u)*29.9); font-size: calc(var(--u)*4.1); color: var(--ink); }
+  .A.f .serv { left: calc(var(--u)*5.1); top: calc(var(--u)*35.6); font-size: calc(var(--u)*2.75); color: var(--ac); }
+  .A.f .serv i { color: var(--ink); }
+  .A.f .contact { left: calc(var(--u)*5.1); right: calc(var(--u)*5); top: calc(var(--u)*41); height: calc(var(--u)*14);
+    display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u)*1.3); color: var(--op); }
+  .A.f .addr { font-size: calc(var(--u)*3.5); }
+  .A.f .phs { display: flex; justify-content: space-between; font-size: calc(var(--u)*3.05); }
+  .A.b { background: var(--ac); color: var(--oa); }
+  .A.b .logo { left: 50%; top: calc(var(--u)*5.5); width: calc(var(--u)*39); transform: translateX(-47%); }
+  .A.b .trade { left: 0; right: 0; top: calc(var(--u)*38.6); text-align: center; font-size: calc(var(--u)*5.4); letter-spacing: .3em; text-indent: .3em; }
+  .A.b .hz { left: 0; right: 0; bottom: 0; height: calc(var(--u)*6.5); --h1: var(--oa); --h2: var(--ac); }
+
+  /* Β – Πλαϊνή στήλη */
+  .B.f { background: var(--bg); color: var(--ink); }
+  .B.f .col { left: 0; top: 0; bottom: 0; width: calc(var(--u)*27); background: var(--ac); }
+  .B.f .logo { left: calc(var(--u)*3); top: calc(var(--u)*19); width: calc(var(--u)*21); color: var(--oa); }
+  .B.f .trade { left: calc(var(--u)*31.5); top: calc(var(--u)*6); font-size: calc(var(--u)*7.4); color: var(--ac); }
+  .B.f .name { left: calc(var(--u)*31.6); top: calc(var(--u)*15); font-size: calc(var(--u)*3.45); }
+  .B.f .serv { left: calc(var(--u)*31.6); top: calc(var(--u)*21.4); font-size: calc(var(--u)*2.7); line-height: 1.3; opacity: .9; }
+  .B.f .rule { left: calc(var(--u)*31.6); top: calc(var(--u)*30.6); width: calc(var(--u)*10); height: calc(var(--u)*.9); background: var(--ac); }
+  .B.f .addr { left: calc(var(--u)*31.6); top: calc(var(--u)*34.2); font-size: calc(var(--u)*3); }
+  .B.f .phs { left: calc(var(--u)*31.6); top: calc(var(--u)*39.6); font-size: calc(var(--u)*2.9); line-height: 1.32; }
+  .B.b { background: var(--bg); }
+  .B.b .logo { left: 50%; top: calc(var(--u)*7); width: calc(var(--u)*37); transform: translateX(-47%); color: var(--ac); }
+  .B.b .trade { left: 0; right: 0; top: calc(var(--u)*41); text-align: center; font-size: calc(var(--u)*5.4); letter-spacing: .3em; text-indent: .3em; color: var(--ink); }
+
+  /* Γ – Σήμανση */
+  .C.f { background: var(--pp); color: var(--op); }
+  .C.f .hz { left: 0; right: 0; top: 0; height: calc(var(--u)*5); --h1: var(--bg); --h2: var(--ac); }
+  .C.f .logo { left: calc(var(--u)*5); top: calc(var(--u)*9); width: calc(var(--u)*23); }
+  .C.f .trade { left: calc(var(--u)*31); top: calc(var(--u)*10.5); font-size: calc(var(--u)*8.2); }
+  .C.f .name { left: calc(var(--u)*31.1); top: calc(var(--u)*20.3); font-size: calc(var(--u)*3.55); }
+  .C.f .serv { left: calc(var(--u)*5); top: calc(var(--u)*31.6); font-size: calc(var(--u)*2.75); }
+  .C.f .serv i { opacity: .45; }
+  .C.f .band { left: 0; right: 0; bottom: 0; height: calc(var(--u)*17); background: var(--bg); color: var(--ink);
+    display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u)*1.4); padding: 0 calc(var(--u)*5); }
+  .C.f .band > * { position: static; }
+  .C.f .addr { font-size: calc(var(--u)*3.5); color: var(--ac); }
+  .C.f .phs { display: flex; justify-content: space-between; font-size: calc(var(--u)*3.05); }
+  .C.b { background: var(--bg); color: var(--ink); }
+  .C.b .trade { left: 0; right: 0; top: calc(var(--u)*11); text-align: center; font-size: calc(var(--u)*10.5); color: var(--ac); }
+  .C.b .serv { left: 0; right: 0; top: calc(var(--u)*26); text-align: center; font-size: calc(var(--u)*3.3); line-height: 1.5; }
+  .C.b .serv i { color: var(--ac); }
+  .C.b .hz { left: 0; right: 0; bottom: 0; height: calc(var(--u)*7); --h1: var(--bg); --h2: var(--ac); }
+
+  /* Δ – Καθαρή */
+  .D.f { background: var(--pp); color: var(--op); }
+  .D.f .edge { left: 0; top: 0; bottom: 0; width: calc(var(--u)*3); background: var(--ac); }
+  .D.f .logo { right: calc(var(--u)*5); top: calc(var(--u)*5); width: calc(var(--u)*19); }
+  .D.f .trade { left: calc(var(--u)*8); top: calc(var(--u)*6.5); font-size: calc(var(--u)*5.2); letter-spacing: .14em; }
+  .D.f .rule { left: calc(var(--u)*8); top: calc(var(--u)*13.6); width: calc(var(--u)*13); height: calc(var(--u)*1.1); background: var(--ac); }
+  .D.f .name { left: calc(var(--u)*8); top: calc(var(--u)*22.5); font-size: calc(var(--u)*4.5); }
+  .D.f .serv { left: calc(var(--u)*8); top: calc(var(--u)*29.6); font-size: calc(var(--u)*2.6); opacity: .7; }
+  .D.f .addr { left: calc(var(--u)*8); top: calc(var(--u)*40.5); font-size: calc(var(--u)*3.2); }
+  .D.f .phs { left: calc(var(--u)*8); right: calc(var(--u)*5); top: calc(var(--u)*46.6); display: flex; justify-content: space-between; font-size: calc(var(--u)*2.95); }
+  .D.b { background: var(--ac); color: var(--oa); }
+  .D.b .logo { left: 50%; top: calc(var(--u)*6.5); width: calc(var(--u)*36); transform: translateX(-47%); }
+  .D.b .name { left: 0; right: 0; top: calc(var(--u)*40); text-align: center; font-size: calc(var(--u)*3.6); }
+  .D.b .trade { left: 0; right: 0; top: calc(var(--u)*45.6); text-align: center; font-size: calc(var(--u)*2.9); letter-spacing: .32em; text-indent: .32em; }
+
+  /* Ε – Διαγώνια */
+  .E.f { background: var(--ac); color: var(--oa); }
+  .E.f .logo { left: calc(var(--u)*5); top: calc(var(--u)*7); width: calc(var(--u)*21); color: var(--ink); }
+  .E.f .trade { left: calc(var(--u)*5); top: calc(var(--u)*26.5); font-size: calc(var(--u)*6.3); color: var(--ac); }
+  .E.f .name { left: calc(var(--u)*5.1); top: calc(var(--u)*35); font-size: calc(var(--u)*2.75); color: var(--ink); }
+  .E.f .right { right: calc(var(--u)*5); top: calc(var(--u)*6.5); bottom: calc(var(--u)*6); text-align: right;
+    display: flex; flex-direction: column; justify-content: space-between; }
+  .E.f .right > * { position: static; }
+  .E.f .addr { font-size: calc(var(--u)*3.1); line-height: 1.25; }
+  .E.f .phs { font-size: calc(var(--u)*2.9); line-height: 1.32; margin-top: calc(var(--u)*1.6); }
+  .E.f .serv { font-size: calc(var(--u)*2.7); line-height: 1.34; font-weight: 700; }
+  .E.b { background: var(--bg); }
+  .E.b .logo { left: 50%; top: calc(var(--u)*6); width: calc(var(--u)*34); transform: translateX(-47%); color: var(--ink); }
+  .E.b .trade { left: 0; right: 0; top: calc(var(--u)*38.5); text-align: center; font-size: calc(var(--u)*6); letter-spacing: .22em; text-indent: .22em; color: var(--ac); }
+
+
+  /* ===== Σύγχρονα ===== */
+  .grp { font-size: 15px; letter-spacing: .04em; color: #5a5f66; margin-bottom: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: calc(var(--u)*1.3); font-weight: 600; font-stretch: 88%; }
+  .chips span { border-radius: calc(var(--u)*9); padding: calc(var(--u)*.95) calc(var(--u)*1.7) calc(var(--u)*.75); }
+  .card .static > * { position: static; }
+
+  /* Ζ – Μεγάλα γράμματα */
+  .F.f { background: var(--ac); color: var(--oa); }
+  .F.f .big { left: calc(var(--u)*3.4); top: calc(var(--u)*3.2); font-size: calc(var(--u)*20.5); line-height: .83; font-weight: 700; font-stretch: 75%; letter-spacing: -.005em; }
+  .F.f .logo { right: calc(var(--u)*5); top: calc(var(--u)*19.2); width: calc(var(--u)*23); }
+  .F.f .name { left: calc(var(--u)*5); top: calc(var(--u)*41.2); font-size: calc(var(--u)*3.3); }
+  .F.f .addr { left: calc(var(--u)*5); top: calc(var(--u)*46.6); font-size: calc(var(--u)*2.5); }
+  .F.f .phs { right: calc(var(--u)*5); top: calc(var(--u)*40.6); font-size: calc(var(--u)*2.7); line-height: 1.3; text-align: right; }
+  .F.b { background: var(--bg); color: var(--ink); }
+  .F.b .logo { left: 50%; top: calc(var(--u)*5); width: calc(var(--u)*33); transform: translateX(-47%); color: var(--ac); }
+  .F.b .chips { left: 0; right: 0; top: calc(var(--u)*39.5); justify-content: center; font-size: calc(var(--u)*2.2); }
+  .F.b .chips span { border: calc(var(--u)*.3) solid var(--ac); }
+
+  /* Η – Κάθετη */
+  .card.G { width: calc(var(--u)*55); height: calc(var(--u)*85); }
+  .pair:has(.G) { justify-content: center; gap: calc(var(--u)*10); }
+  .G.f { background: var(--bg); color: var(--ink); }
+  .G.f .logo { left: 50%; top: calc(var(--u)*8); width: calc(var(--u)*29); transform: translateX(-47%); }
+  .G.f .trade { left: 0; right: 0; top: calc(var(--u)*36); text-align: center; font-size: calc(var(--u)*6.9); color: var(--ac); }
+  .G.f .name { left: 0; right: 0; top: calc(var(--u)*45.2); text-align: center; font-size: calc(var(--u)*2.85); }
+  .G.f .panel { left: calc(var(--u)*3); right: calc(var(--u)*3); bottom: calc(var(--u)*3); height: calc(var(--u)*29);
+    border-radius: calc(var(--u)*3); background: var(--ac); color: var(--oa); text-align: center;
+    display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u)*2.2); }
+  .G.f .addr { font-size: calc(var(--u)*2.9); line-height: 1.25; }
+  .G.f .phs { font-size: calc(var(--u)*3); line-height: 1.32; }
+  .G.b { background: var(--ac); color: var(--oa); }
+  .G.b .trade { left: calc(var(--u)*6); top: calc(var(--u)*79); transform-origin: 0 0; transform: rotate(-90deg); font-size: calc(var(--u)*11.4); }
+  .G.b .logo { right: calc(var(--u)*5); top: calc(var(--u)*6); width: calc(var(--u)*21); }
+  .G.b .serv { right: calc(var(--u)*5); bottom: calc(var(--u)*6); text-align: right; font-size: calc(var(--u)*3.2); line-height: 1.55; font-weight: 700; }
+
+  /* Θ – Πλακίδια */
+  .H { background: var(--pp); }
+  .H .tile { border-radius: calc(var(--u)*2.6); display: flex; flex-direction: column; justify-content: center; }
+  .H.f .t1 { left: calc(var(--u)*3); top: calc(var(--u)*3); width: calc(var(--u)*26); height: calc(var(--u)*30); background: var(--ac); color: var(--oa); align-items: center; }
+  .H.f .t1 .logo { width: calc(var(--u)*21); margin-left: calc(var(--u)*1.2); }
+  .H.f .t2 { left: calc(var(--u)*30.5); right: calc(var(--u)*3); top: calc(var(--u)*3); height: calc(var(--u)*30); background: var(--bg); color: var(--ink); padding: 0 calc(var(--u)*4); gap: calc(var(--u)*2); }
+  .H.f .trade { font-size: calc(var(--u)*7.2); color: var(--ac); }
+  .H.f .name { font-size: calc(var(--u)*3.25); }
+  .H.f .serv { font-size: calc(var(--u)*2.3); line-height: 1.35; opacity: .85; }
+  .H.f .t3 { left: calc(var(--u)*3); bottom: calc(var(--u)*3); width: calc(var(--u)*26); height: calc(var(--u)*17.5); background: var(--bg); color: var(--ink); padding: 0 calc(var(--u)*3.2); gap: calc(var(--u)*1.5); }
+  .H.f .t3 small { font-size: calc(var(--u)*2.3); color: var(--ac); font-weight: 600; }
+  .H.f .t3 b { font-size: calc(var(--u)*3.25); font-stretch: 88%; font-variant-numeric: tabular-nums; }
+  .H.f .t4 { left: calc(var(--u)*30.5); right: calc(var(--u)*3); bottom: calc(var(--u)*3); height: calc(var(--u)*17.5); border: calc(var(--u)*.4) solid var(--op); color: var(--op); padding: 0 calc(var(--u)*3.6); gap: calc(var(--u)*1.7); }
+  .H.f .addr { font-size: calc(var(--u)*3); }
+  .H.f .phs { display: flex; justify-content: space-between; font-size: calc(var(--u)*2.7); }
+  .H.b .tile { width: calc(var(--u)*38.75); height: calc(var(--u)*23.75); align-items: center; font-size: calc(var(--u)*4.1); font-weight: 700; font-stretch: 85%; }
+  .H.b .s1 { left: calc(var(--u)*3); top: calc(var(--u)*3); background: var(--ac); color: var(--oa); }
+  .H.b .s2 { right: calc(var(--u)*3); top: calc(var(--u)*3); background: var(--bg); color: var(--ink); }
+  .H.b .s3 { left: calc(var(--u)*3); bottom: calc(var(--u)*3); background: var(--bg); color: var(--ink); }
+  .H.b .s4 { right: calc(var(--u)*3); bottom: calc(var(--u)*3); background: var(--ac); color: var(--oa); }
+
+  /* Ι – Τηλέφωνο */
+  .I.f { background: var(--bg); color: var(--ink); }
+  .I.f .logo { left: calc(var(--u)*5); top: calc(var(--u)*4.6); width: calc(var(--u)*12.5); }
+  .I.f .trade { left: calc(var(--u)*20); top: calc(var(--u)*6); font-size: calc(var(--u)*3.5); letter-spacing: .12em; color: var(--ac); }
+  .I.f .name { left: calc(var(--u)*20); top: calc(var(--u)*10.6); font-size: calc(var(--u)*2.55); }
+  .I.f .addr { right: calc(var(--u)*5); top: calc(var(--u)*6.2); text-align: right; font-size: calc(var(--u)*2.4); line-height: 1.3; font-weight: 600; opacity: .85; }
+  .I.f .mob { left: calc(var(--u)*4.6); top: calc(var(--u)*18.4); font-size: calc(var(--u)*15.2); font-weight: 700; font-stretch: 78%; font-variant-numeric: tabular-nums; color: var(--ac); }
+  .I.f .phs { left: calc(var(--u)*5); top: calc(var(--u)*35.6); display: flex; gap: calc(var(--u)*5); font-size: calc(var(--u)*3); }
+  .I.f .chips { left: calc(var(--u)*5); top: calc(var(--u)*45); font-size: calc(var(--u)*2.15); }
+  .I.f .chips span { border: calc(var(--u)*.3) solid color-mix(in srgb, var(--ink) 55%, transparent); }
+  .I.b { background: var(--ac); color: var(--oa); }
+  .I.b .logo { left: 50%; top: calc(var(--u)*8); width: calc(var(--u)*38); transform: translateX(-47%); }
+  .I.b .trade { left: 0; right: 0; top: calc(var(--u)*42); text-align: center; font-size: calc(var(--u)*4.4); letter-spacing: .34em; text-indent: .34em; }
+
+  /* Κ – Περίγραμμα */
+  .ol { font-weight: 700; font-stretch: 78%; color: var(--pp); paint-order: stroke fill; -webkit-text-stroke: calc(var(--u)*.7) var(--ac); }
+  .J.f { background: var(--pp); color: var(--op); }
+  .J.f .ol { left: calc(var(--u)*-2.5); top: calc(var(--u)*2.6); font-size: calc(var(--u)*16.6); }
+  .J.f .logo { right: calc(var(--u)*5); top: calc(var(--u)*21.5); width: calc(var(--u)*23); }
+  .J.f .name { left: calc(var(--u)*5); top: calc(var(--u)*22.6); font-size: calc(var(--u)*4.2); }
+  .J.f .chips { left: calc(var(--u)*5); top: calc(var(--u)*29.6); width: calc(var(--u)*50); font-size: calc(var(--u)*2.2); }
+  .J.f .chips span { background: var(--ac); color: var(--oa); }
+  .J.f .addr { left: calc(var(--u)*5); top: calc(var(--u)*43.6); font-size: calc(var(--u)*3); }
+  .J.f .phs { left: calc(var(--u)*5); right: calc(var(--u)*5); top: calc(var(--u)*48.6); display: flex; justify-content: space-between; font-size: calc(var(--u)*2.9); }
+  .J.b { background: var(--bg); }
+  .J.b .ol { font-size: calc(var(--u)*14.5); color: var(--bg); }
+  .J.b .o1 { left: calc(var(--u)*-9); top: calc(var(--u)*3.4); }
+  .J.b .o2 { left: calc(var(--u)*-33); top: calc(var(--u)*20.2); color: var(--ac); }
+  .J.b .o3 { left: calc(var(--u)*-18); top: calc(var(--u)*37); }
+
+
+  /* ===== Πρότυπα από τον κόσμο των περονοφόρων ===== */
+  .f-ink { fill: var(--ink); } .f-op { fill: var(--op); } .f-oa { fill: var(--oa); }
+  .cell { display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u)*0.9); padding: 0 calc(var(--u)*1.7); }
+  .cell small { font-size: calc(var(--u)*1.75); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+  .cell b { font-size: calc(var(--u)*2.9); font-stretch: 88%; font-variant-numeric: tabular-nums; }
+  .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c6 { grid-column: span 6; } .c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: span 12; }
+  .bk .logo { left: calc(var(--u)*7); top: calc(var(--u)*9); width: calc(var(--u)*33); }
+  .bk .trade { left: calc(var(--u)*7); top: calc(var(--u)*41); font-size: calc(var(--u)*4.6); letter-spacing: .3em; }
+  .qr { right: calc(var(--u)*7); top: calc(var(--u)*9); width: calc(var(--u)*23); background: #fff; color: #000; border-radius: calc(var(--u)*1.6); padding: calc(var(--u)*2) calc(var(--u)*2) calc(var(--u)*1.4); text-align: center; }
+  .qr svg { display: block; width: 100%; }
+  .qr span { display: block; margin-top: calc(var(--u)*1.1); font-size: calc(var(--u)*2.1); line-height: 1; font-weight: 600; letter-spacing: .04em; }
+  .A.b .logo { left: calc(var(--u)*7); top: calc(var(--u)*6); width: calc(var(--u)*34); transform: none; }
+  .A.b .trade { left: calc(var(--u)*7); right: auto; text-align: left; text-indent: 0; font-size: calc(var(--u)*5); }
+  .A.b .qr { top: calc(var(--u)*8); }
+
+  /* Πινακίδα μηχανήματος */
+  .K.f { background: var(--ac); color: var(--oa); }
+  .K.f .frame { inset: calc(var(--u)*2.4); border: calc(var(--u)*0.45) solid var(--oa); border-radius: calc(var(--u)*1.6); }
+  .K.f .rv { width: calc(var(--u)*1.5); height: calc(var(--u)*1.5); border-radius: 50%; background: var(--oa); }
+  .K.f .r1 { left: calc(var(--u)*4.3); top: calc(var(--u)*4.3); } .K.f .r2 { right: calc(var(--u)*4.3); top: calc(var(--u)*4.3); }
+  .K.f .r3 { left: calc(var(--u)*4.3); bottom: calc(var(--u)*4.3); } .K.f .r4 { right: calc(var(--u)*4.3); bottom: calc(var(--u)*4.3); }
+  .K.f .logo { left: calc(var(--u)*9); top: calc(var(--u)*6.2); width: calc(var(--u)*13.5); }
+  .K.f .trade { left: calc(var(--u)*25.5); top: calc(var(--u)*6.4); font-size: calc(var(--u)*7.4); }
+  .K.f .name { left: calc(var(--u)*25.6); top: calc(var(--u)*14.2); font-size: calc(var(--u)*3.1); }
+  .K.f .plate { left: calc(var(--u)*7.5); right: calc(var(--u)*7.5); top: calc(var(--u)*20.3); bottom: calc(var(--u)*6.8); display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 1fr;
+    gap: calc(var(--u)*0.35); background: var(--oa); border: calc(var(--u)*0.35) solid var(--oa); }
+  .K.f .cell { background: var(--ac); }
+  .K.f .c12 b { font-size: calc(var(--u)*2.5); }
+  .K.b { background: var(--bg); color: var(--ink); } .K.b .logo { color: var(--ac); }
+
+  /* Ετικέτα παλέτας */
+  .L.f { background: var(--pp); color: var(--op); }
+  .L.f .lab { inset: calc(var(--u)*3); display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: calc(var(--u)*14) calc(var(--u)*10.5) calc(var(--u)*10.5) 1fr;
+    gap: calc(var(--u)*0.5); background: var(--op); border: calc(var(--u)*0.5) solid var(--op); }
+  .L.f .cell { background: var(--pp); padding: 0 calc(var(--u)*2.2); }
+  .L.f .head { gap: calc(var(--u)*1.5); }
+  .L.f .trade { font-size: calc(var(--u)*7.2); } .L.f .name { font-size: calc(var(--u)*3); }
+  .L.f .mark { background: var(--ac); color: var(--oa); align-items: center; }
+  .L.f .mark .logo { width: calc(var(--u)*15); margin-left: calc(var(--u)*0.8); }
+  .L.f .cell b { font-size: calc(var(--u)*3.1); }
+  .L.f .bars { padding: calc(var(--u)*1.6) calc(var(--u)*2.2); } .L.f .bars svg { width: 100%; height: 100%; }
+  .L.f .sv { background: var(--op); color: var(--pp); align-items: center; font-size: calc(var(--u)*2.75); }
+  .L.b { background: var(--ac); color: var(--oa); }
+
+  /* Στις περόνες */
+  .M.f { background: var(--bg); color: var(--ink); }
+  .M.f .trade { left: calc(var(--u)*34); top: calc(var(--u)*8.6); font-size: calc(var(--u)*7.2); color: var(--oa); }
+  .M.f .name { left: calc(var(--u)*34.1); top: calc(var(--u)*17.8); font-size: calc(var(--u)*3.2); color: var(--oa); }
+  .M.f .serv { left: calc(var(--u)*34.1); top: calc(var(--u)*23); font-size: calc(var(--u)*2.25); line-height: 1.3; color: var(--oa); }
+  .M.f .addr { left: calc(var(--u)*18); top: calc(var(--u)*43.4); font-size: calc(var(--u)*3); }
+  .M.f .phs { left: calc(var(--u)*18); right: calc(var(--u)*5); top: calc(var(--u)*48.8); display: flex; justify-content: space-between; font-size: calc(var(--u)*2.6); }
+  .M.b { background: var(--ac); color: var(--oa); }
+
+  /* Ράφι αποθήκης */
+  .N.f { background: var(--pp); color: var(--op); }
+  .N.f .logo { right: calc(var(--u)*12.5); top: calc(var(--u)*4.6); width: calc(var(--u)*15); }
+  .N.f .trade { left: calc(var(--u)*12.5); top: calc(var(--u)*5.4); font-size: calc(var(--u)*7.6); }
+  .N.f .name { left: calc(var(--u)*12.6); top: calc(var(--u)*23.4); font-size: calc(var(--u)*4); }
+  .N.f .serv { left: calc(var(--u)*12.6); top: calc(var(--u)*30.4); font-size: calc(var(--u)*2.35); opacity: .8; }
+  .N.f .addr { left: calc(var(--u)*12.6); top: calc(var(--u)*43.2); font-size: calc(var(--u)*3); }
+  .N.f .phs { left: calc(var(--u)*12.6); right: calc(var(--u)*12.6); top: calc(var(--u)*48.6); display: flex; justify-content: space-between; font-size: calc(var(--u)*2.5); }
+  .N.b { background: var(--bg); color: var(--ink); }
+  .N.b .logo { top: calc(var(--u)*10); } .N.b .qr { top: calc(var(--u)*8.6); }
+  .N.b .beam { left: 0; right: 0; top: calc(var(--u)*35.6); height: calc(var(--u)*3); background: var(--ac); }
+  .N.b .trade { top: calc(var(--u)*43.6); font-size: calc(var(--u)*4.6); }
+
+  /* Πέλμα */
+  .O.f { background: var(--bg); color: var(--ink); }
+  .O.f .logo { right: calc(var(--u)*5); top: calc(var(--u)*17.5); width: calc(var(--u)*20); }
+  .O.f .trade { left: calc(var(--u)*5); top: calc(var(--u)*19.5); font-size: calc(var(--u)*7.6); color: var(--ac); }
+  .O.f .name { left: calc(var(--u)*5.1); top: calc(var(--u)*29); font-size: calc(var(--u)*3.4); }
+  .O.f .serv { left: calc(var(--u)*5.1); top: calc(var(--u)*35); font-size: calc(var(--u)*2.45); color: var(--ac); }
+  .O.f .addr { left: calc(var(--u)*5.1); top: calc(var(--u)*42.8); font-size: calc(var(--u)*3.1); }
+  .O.f .phs { left: calc(var(--u)*5.1); right: calc(var(--u)*5); top: calc(var(--u)*48.4); display: flex; justify-content: space-between; font-size: calc(var(--u)*2.95); }
+  .O.b { background: var(--ac); color: var(--oa); }
+  .O.b .logo { top: calc(var(--u)*4); width: calc(var(--u)*31); } .O.b .trade { top: calc(var(--u)*31.5); font-size: calc(var(--u)*4.4); } .O.b .qr { top: calc(var(--u)*5); }
+
+
+  /* Διάγραμμα φορτίου */
+  .P.f { background: var(--bg); color: var(--ink); }
+  .P.f .logo { left: calc(var(--u)*5); top: calc(var(--u)*4.6); width: calc(var(--u)*15); }
+  .P.f .trade { left: calc(var(--u)*5); top: calc(var(--u)*19); font-size: calc(var(--u)*6.8); color: var(--ac); }
+  .P.f .name { left: calc(var(--u)*5.1); top: calc(var(--u)*27.6); font-size: calc(var(--u)*3); }
+  .P.f .serv { left: calc(var(--u)*5.1); top: calc(var(--u)*32.6); font-size: calc(var(--u)*2.3); line-height: 1.3; opacity: .85; }
+  .P.f .addr { left: calc(var(--u)*5.1); top: calc(var(--u)*43.4); font-size: calc(var(--u)*3); }
+  .P.f .phs { left: calc(var(--u)*5.1); right: calc(var(--u)*5); top: calc(var(--u)*48.7); display: flex; justify-content: space-between; font-size: calc(var(--u)*2.95); }
+  .P.b { background: var(--ac); color: var(--oa); }
+
+  /* Προειδοποιητικό σήμα */
+  .Q.f { background: var(--pp); color: var(--op); }
+  .Q.f .logo { left: calc(var(--u)*15.2); top: calc(var(--u)*23.2); width: calc(var(--u)*12.5); color: var(--oa); }
+  .Q.f .trade { left: calc(var(--u)*41); top: calc(var(--u)*8.4); font-size: calc(var(--u)*6.6); }
+  .Q.f .name { left: calc(var(--u)*41.1); top: calc(var(--u)*16.8); font-size: calc(var(--u)*3); }
+  .Q.f .serv { left: calc(var(--u)*41.1); top: calc(var(--u)*22.6); font-size: calc(var(--u)*2.35); line-height: 1.35; opacity: .8; }
+  .Q.f .band { left: 0; right: 0; bottom: 0; height: calc(var(--u)*15); background: var(--bg); color: var(--ink);
+    display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u)*1.4); padding: 0 calc(var(--u)*5); }
+  .Q.f .addr { font-size: calc(var(--u)*3.3); color: var(--ac); }
+  .Q.f .phs { display: flex; justify-content: space-between; font-size: calc(var(--u)*3); }
+  .Q.b { background: var(--ac); color: var(--oa); }
+
+  /* Σήμανση δαπέδου */
+  .R.f { background: var(--bg); color: var(--ink); }
+  .R.f .hz { left: calc(var(--u)*5.6); top: calc(var(--u)*5.6); bottom: calc(var(--u)*5.6); width: calc(var(--u)*5.6); --h1: var(--ac); --h2: var(--bg); }
+  .R.f .logo { right: calc(var(--u)*8); top: calc(var(--u)*8); width: calc(var(--u)*16); }
+  .R.f .trade { left: calc(var(--u)*15); top: calc(var(--u)*10.6); font-size: calc(var(--u)*7.4); color: var(--ac); }
+  .R.f .name { left: calc(var(--u)*15.1); top: calc(var(--u)*20); font-size: calc(var(--u)*3.3); }
+  .R.f .serv { left: calc(var(--u)*15.1); top: calc(var(--u)*26.2); font-size: calc(var(--u)*2.35); opacity: .85; }
+  .R.f .addr { left: calc(var(--u)*15.1); top: calc(var(--u)*36.4); font-size: calc(var(--u)*3); }
+  .R.f .phs { left: calc(var(--u)*15.1); right: calc(var(--u)*8); top: calc(var(--u)*42.2); display: flex; justify-content: space-between; font-size: calc(var(--u)*2.6); }
+  .R.b { background: var(--bg); color: var(--ink); } .R.b .logo { color: var(--ac); }
+
+  /* Κοντέινερ */
+  .S.f { color: var(--ink); background: repeating-linear-gradient(90deg, var(--bg) 0 calc(var(--u)*3.2), color-mix(in srgb, var(--bg) 80%, #000) calc(var(--u)*3.2) calc(var(--u)*4)); }
+  .S.f .logo { right: calc(var(--u)*5); top: calc(var(--u)*5); width: calc(var(--u)*17); }
+  .S.f .trade { left: calc(var(--u)*5); top: calc(var(--u)*6); font-size: calc(var(--u)*9.2); }
+  .S.f .name { left: calc(var(--u)*5.1); top: calc(var(--u)*17.4); font-size: calc(var(--u)*3.6); }
+  .S.f .serv { left: calc(var(--u)*5.1); top: calc(var(--u)*23.6); font-size: calc(var(--u)*2.6); color: var(--ac); }
+  .S.f .data { left: calc(var(--u)*5.1); top: calc(var(--u)*33); display: grid; grid-template-columns: auto auto; column-gap: calc(var(--u)*3); font-size: calc(var(--u)*2.75); line-height: 1.42; font-stretch: 88%; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .S.f .data span { opacity: .7; font-weight: 400; }
+  .S.b { background: var(--ac); color: var(--oa); }
+
+  figcaption span { color: #5a5f66; }
+  .hero { --u: clamp(1.9px, 0.52vw, 5.6px); }
+  @media print {
+    .hero { --u: 1mm; }
+    :root { --u: .88mm; }
+    body { background: #fff; padding: 0; }
+    section.layout { break-before: page; margin: 0; }
+    section.layout:first-of-type { break-before: auto; }
+    section.layout > p { margin-bottom: 3mm; }
+    header.top h1 { font-size: 24pt; }
+    header.top p { max-width: none; margin-bottom: 5mm; font-size: 10.5pt; }
+    figcaption { margin-top: 1.2mm; }
+    .grp { font-size: 10pt; margin-bottom: 1mm; }
+    .grid { grid-template-columns: calc(var(--u) * 174); gap: 3.5mm; }
+    .card { box-shadow: none; outline: .2mm solid #bbb; }
+    header.top { margin-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="forklift" viewBox="0 0 330 256" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M88 98 L100 24 Q101 15 110 14 L172 9"/>
+    <path d="M97 98 L107 32 Q108 25 115 24 L161 21 L164 98"/>
+    <path d="M172 214 V8 Q176.5 1 181 8 V98"/>
+    <path d="M187 98 V17 Q191.5 10 196 17 V98"/>
+    <rect x="166" y="98" width="68" height="62" rx="8"/>
+    <path d="M178 107 V151 M189 107 V151 M200 107 V151 M211 107 V151 M222 107 V151"/>
+    <path d="M168 160 V214 H232 V160"/>
+    <path d="M177 188 H196 M206 188 H223"/>
+    <path d="M212 214 L316 231 Q323 233 318 238 L224 223"/>
+    <path d="M168 214 V226 L295 250 Q304 250 300 244 L184 221"/>
+    <path d="M88 100 H52 Q40 102 38 116 L34 138 Q29 143 29 152"/>
+    <path d="M88 100 L84 150 H98"/>
+    <path d="M100 100 V148 M100 124 H164 M97 98 H164"/>
+    <rect x="112" y="104" width="30" height="13" rx="2"/>
+    <path d="M76 178 H92"/>
+    <path d="M112 98 V71 Q112 62 120 62 H127 V84 H141"/>
+    <path d="M151 98 L145 63 M136 58 L153 63"/>
+    <path d="M88 180 Q92 150 128 148 Q160 150 166 176"/>
+    <circle cx="128" cy="191" r="34"/><circle cx="128" cy="191" r="22"/><circle cx="128" cy="191" r="7"/>
+    <circle cx="52" cy="167" r="24"/><circle cx="52" cy="167" r="15"/><circle cx="52" cy="167" r="5"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <h1>Πρότυπα επαγγελματικής κάρτας</h1>
+  <p><b>ΠΕΡΟΝΟΦΟΡΑ – Π. &amp; Δ. ΝΤΑΤΣΟΠΟΥΛΟΣ Ο.Ε.</b><br>
+  Η βασική κάρτα και εννέα εναλλακτικά πρότυπα για σύγκριση. Κάθε πρότυπο έχει αριθμό, για να μας πείτε ποιο προτιμάτε. Το QR στην πίσω όψη είναι προσωρινό: θα μπει το κανονικό όταν ανέβει η ιστοσελίδα.</p>
+</header>
+
+<main id="out"></main>
+
+<script>
+(function () {
+  var palettes = [
+    { n: 'Κίτρινο ασφαλείας & μαύρο', bg: '#000000', ac: '#ffd200', ink: '#ffffff', pp: '#ffffff', op: '#000000', oa: '#000000' },
+    { n: 'Πορτοκαλί & ναυτικό μπλε',  bg: '#0f2340', ac: '#ff7a1a', ink: '#ffffff', pp: '#ffffff', op: '#0f2340', oa: '#0f2340' },
+    { n: 'Κόκκινο & ανθρακί',         bg: '#26282b', ac: '#e2231a', ink: '#ffffff', pp: '#ffffff', op: '#26282b', oa: '#ffffff' },
+    { n: 'Λαχανί & βαθύ πράσινο',     bg: '#0e3b2e', ac: '#b6e23a', ink: '#ffffff', pp: '#ffffff', op: '#0e3b2e', oa: '#0e3b2e' },
+    { n: 'Κίτρινο & βασιλικό μπλε',   bg: '#1447b8', ac: '#ffd200', ink: '#ffffff', pp: '#ffffff', op: '#0c2a6e', oa: '#0c2a6e' },
+    { n: 'Τιρκουάζ & πετρόλ',         bg: '#0b3a45', ac: '#2fd0c8', ink: '#ffffff', pp: '#ffffff', op: '#0b3a45', oa: '#06262e' },
+    { n: 'Χρυσό & μπορντό',           bg: '#4a1020', ac: '#dba63f', ink: '#ffffff', pp: '#fbf7ef', op: '#4a1020', oa: '#3a0b18' },
+    { n: 'Ανοιχτό γκρι & πορτοκαλί',  bg: '#eceef0', ac: '#e2500c', ink: '#111111', pp: '#111111', op: '#ffffff', oa: '#ffffff' }
+  ];
+
+  var logo = '<svg class="logo" viewBox="0 0 330 256"><use href="#forklift"/></svg>';
+  var trade = '<div class="trade">ΠΕΡΟΝΟΦΟΡΑ</div>';
+  var name = '<div class="name">Π. &amp; Δ. ΝΤΑΤΣΟΠΟΥΛΟΣ Ο.Ε.</div>';
+  var s = ['Πωλήσεις', 'Ενοικιάσεις', 'Ανταλλακτικά', 'Τεχνική υποστήριξη'], dot = '<i>·</i>';
+  var serv1 = '<div class="serv">' + s.join(dot) + '</div>';
+  var serv2 = '<div class="serv">' + s[0] + dot + s[1] + '<br>' + s[2] + dot + s[3] + '</div>';
+  var serv4 = '<div class="serv">' + s.join('<br>') + '</div>';
+  var addr = '<div class="addr">ΤΕΡΜΑ ΟΛΥΜΠΙΑΣ, ΑΜΑΛΙΑΔΑ</div>';
+  var addr2 = '<div class="addr">ΤΕΡΜΑ ΟΛΥΜΠΙΑΣ<br>ΑΜΑΛΙΑΔΑ</div>';
+  var phs = '<div class="phs ph"><div><span>Τηλ.</span>26220 28422</div><div><span>Fax</span>26220 22002</div><div><span>Κιν.</span>693 6898640</div></div>';
+
+  var stripes = '<svg class="bg" viewBox="0 0 85 55" preserveAspectRatio="none"><defs><clipPath id="cnr"><polygon points="33,-3 88,-3 88,42"/></clipPath></defs>' +
+    '<g clip-path="url(#cnr)"><g transform="translate(33 -3) rotate(39.29)" class="f-ac">' +
+    '<rect x="-10" y="-1.7" width="100" height="1.7"/><rect x="-10" y="-5.5" width="100" height="2.2"/><rect x="-10" y="-10.1" width="100" height="3"/>' +
+    '<rect x="-10" y="-15.7" width="100" height="4"/><rect x="-10" y="-22.7" width="100" height="5.4"/><rect x="-10" y="-40" width="100" height="15.7"/></g></g>' +
+    '<rect x="0" y="41" width="85" height="14" class="f-pp"/></svg>';
+  var diag = '<svg class="bg" viewBox="0 0 85 55" preserveAspectRatio="none"><polygon points="0,0 53,0 39,55 0,55" class="f-bg"/></svg>';
+
+  var chips = '<div class="chips">' + s.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>';
+  var land = '<div class="phs ph"><div><span>Τηλ.</span>26220 28422</div><div><span>Fax</span>26220 22002</div></div>';
+  var tw = 'ΠΕΡΟΝΟΦΟΡΑ ΠΕΡΟΝΟΦΟΡΑ ΠΕΡΟΝΟΦΟΡΑ';
+
+  var layouts = [
+    { k: 'Ζ', c: 'F', g: 'Σύγχρονα σχέδια', t: 'Μεγάλα γράμματα', d: 'Η λέξη γεμίζει όλη την κάρτα και γίνεται η ίδια το σχέδιο. Διαβάζεται από μακριά.',
+      f: '<div class="big">ΠΕΡΟΝΟ<br>ΦΟΡΑ</div>' + logo + name + addr + phs,
+      b: logo + chips },
+    { k: 'Η', c: 'G', t: 'Κάθετη', d: 'Όρθια κάρτα, που ξεχωρίζει αμέσως μέσα σε μια στοίβα από οριζόντιες.',
+      f: logo + trade + name + '<div class="panel static">' + addr2 + phs + '</div>',
+      b: trade + logo + serv4 },
+    { k: 'Θ', c: 'H', t: 'Πλακίδια', d: 'Στρογγυλεμένα πλακίδια, όπως στις οθόνες των κινητών: κάθε πληροφορία στο δικό της κουτί.',
+      f: '<div class="tile t1 static">' + logo + '</div><div class="tile t2 static">' + trade + name + serv2 + '</div>' +
+         '<div class="tile t3"><small>Κινητό</small><b>693 6898640</b></div><div class="tile t4 static">' + addr + land + '</div>',
+      b: s.map(function (x, i) { return '<div class="tile s' + (i + 1) + '">' + x + '</div>'; }).join('') },
+    { k: 'Ι', c: 'I', t: 'Τηλέφωνο μπροστά', d: 'Το κινητό γίνεται ο πρωταγωνιστής, γιατί αυτό ψάχνει όποιος κρατά την κάρτα.',
+      f: logo + trade + name + addr2 + '<div class="mob">693 6898640</div>' + land + chips,
+      b: logo + trade },
+    { k: 'Κ', c: 'J', t: 'Περίγραμμα', d: 'Γράμματα μόνο με περίγραμμα που βγαίνουν έξω από την κάρτα, και οι υπηρεσίες σε ετικέτες.',
+      f: '<div class="ol">ΠΕΡΟΝΟΦΟΡΑ</div>' + logo + name + chips + addr + phs,
+      b: '<div class="ol o1">' + tw + '</div><div class="ol o2">' + tw + '</div><div class="ol o3">' + tw + '</div>' },
+    { k: 'Α', g: 'Αρχικό σχέδιο', t: 'Λωρίδες', d: 'Το αρχικό σχέδιο: διαγώνιες λωρίδες στη γωνία και ανοιχτή ζώνη για τα στοιχεία επικοινωνίας.',
+      f: stripes + logo + trade + name + serv1 + '<div class="contact">' + addr + phs + '</div>',
+      b: logo + trade + '<div class="hz"></div>' },
+    { k: 'Β', g: 'Κλασικά σχέδια', t: 'Πλαϊνή στήλη', d: 'Το σήμα σε έγχρωμη στήλη αριστερά, όλα τα στοιχεία σε μία στοίχιση δεξιά.',
+      f: '<div class="col"></div>' + logo + trade + name + serv2 + '<div class="rule"></div>' + addr + phs,
+      b: logo + trade },
+    { k: 'Γ', t: 'Σήμανση', d: 'Ανοιχτή κάρτα με ταινία σήμανσης επάνω. Οι υπηρεσίες γράφονται μεγάλες στην πίσω όψη.',
+      f: '<div class="hz"></div>' + logo + trade + name + serv1 + '<div class="band">' + addr + phs + '</div>',
+      b: trade + serv2 + '<div class="hz"></div>' },
+    { k: 'Δ', t: 'Καθαρή', d: 'Λιτή και ήσυχη, με πολύ αέρα. Το χρώμα μπαίνει μόνο ως λεπτομέρεια μπροστά και γεμίζει την πίσω όψη.',
+      f: '<div class="edge"></div>' + logo + trade + '<div class="rule"></div>' + name + serv1 + addr + phs,
+      b: logo + name + trade },
+    { k: 'Ε', t: 'Διαγώνια', d: 'Η κάρτα κόβεται διαγώνια στα δύο: ταυτότητα αριστερά, επικοινωνία και υπηρεσίες δεξιά.',
+      f: diag + logo + trade + name + '<div class="right"><div>' + addr2 + phs + '</div>' + serv4 + '</div>',
+      b: logo + trade }
+  ];
+
+  var old = { 'Α': 'A', 'Β': 'B', 'Γ': 'C', 'Δ': 'D', 'Ε': 'E' };
+  function fig(k, pi, cap) {
+    var L = layouts.filter(function (x) { return x.k === k; })[0], p = palettes[pi], cls = L.c || old[L.k];
+    var st = '--bg:' + p.bg + ';--ac:' + p.ac + ';--ink:' + p.ink + ';--pp:' + p.pp + ';--op:' + p.op + ';--oa:' + p.oa;
+    return '<figure><div class="pair" style="' + st + '">' +
+      '<div class="card f ' + cls + '">' + L.f + '</div><div class="card b ' + cls + (L.bk ? ' bk' : '') + '">' + L.b + (L.bk || L.k === 'Α' ? qr : '') + '</div></div>' +
+      '<figcaption>' + cap(L, p) + '<i><u style="background:' + p.bg + '"></u><u style="background:' + p.ac + '"></u><u style="background:' + p.pp + '"></u></i></figcaption></figure>';
+  }
+  palettes.push(
+    { n: 'Αλουμίνιο & ανθρακί', bg: '#26282b', ac: '#cfd2d6', ink: '#ffffff', pp: '#ffffff', op: '#26282b', oa: '#16181b' },
+    { n: 'Μπλε & πορτοκαλί ραφιού', bg: '#1447b8', ac: '#ff7a1a', ink: '#ffffff', pp: '#f2f3f5', op: '#0f2340', oa: '#ffffff' }
+  );
+  function cell(c, l, v) { return '<div class="cell ' + c + '"><small>' + l + '</small><b>' + v + '</b></div>'; }
+  var sline = s.join(' · ');
+  var bars = '', bx = 0, bw = [1.2, .6, .6, 1.8, .6, 1.2, 2.4, .6, 1.2, .6, 1.8, 1.2, .6, 2.4, .6, .6, 1.2, 1.8, .6, 1.2, .6, 2.4, 1.2, .6, 1.8, .6, 1.2, .6, 1.2, 2.4, .6, 1.8, .6, 1.2, .6, 1.2, 1.8, .6, 2.4, .6, 1.2, .6, 1.8, 1.2, .6, 1.2];
+  bw.forEach(function (w, i) { if (i % 2 === 0) bars += '<rect x="' + bx.toFixed(1) + '" y="0" width="' + w + '" height="10"/>'; bx += w; });
+  bars = '<svg viewBox="0 0 ' + bx.toFixed(1) + ' 10" preserveAspectRatio="none" class="f-op">' + bars + '</svg>';
+  var forks = '<svg class="bg" viewBox="0 0 85 55" preserveAspectRatio="none"><g class="f-ink"><rect x="8" y="-1" width="1.7" height="57"/><rect x="11.6" y="-1" width="1.7" height="57"/>' +
+    '<rect x="13.3" y="20" width="2" height="17.4"/></g><rect x="30" y="5" width="50" height="27.4" rx="1" class="f-ac"/>' +
+    '<g class="f-ink" opacity=".5"><rect x="29" y="32.4" width="52" height="1.3"/><rect x="29" y="33.7" width="5" height="4.6"/><rect x="52.5" y="33.7" width="5" height="4.6"/><rect x="76" y="33.7" width="5" height="4.6"/><rect x="29" y="38.3" width="52" height="1"/></g>' +
+    '<rect x="13.3" y="35.4" width="62" height="2" class="f-ink"/></svg>';
+  var holes = ''; for (var hy = 2.5; hy < 55; hy += 4) holes += '<circle cx="6.1" cy="' + hy + '" r=".75"/><circle cx="78.9" cy="' + hy + '" r=".75"/>';
+  var rack = '<svg class="bg" viewBox="0 0 85 55" preserveAspectRatio="none"><g class="f-bg"><rect x="4" y="-1" width="4.2" height="57"/><rect x="76.8" y="-1" width="4.2" height="57"/></g>' +
+    '<g class="f-pp">' + holes + '</g><g class="f-ac"><rect x="8.2" y="16.5" width="68.6" height="3"/><rect x="8.2" y="36.5" width="68.6" height="3"/></g></svg>';
+  function tread(id, col, y) { return '<svg class="bg" viewBox="0 0 85 55" preserveAspectRatio="none"><defs><pattern id="' + id + '" width="3.4" height="11" patternUnits="userSpaceOnUse">' +
+    '<path d="M0.7 5 L3.1 0.6 M0.7 6 L3.1 10.4" style="stroke:var(--' + col + ')" stroke-width="1.5" fill="none"/></pattern></defs><rect x="-1" y="' + y + '" width="87" height="11" fill="url(#' + id + ')"/></svg>'; }
+  layouts.push(
+    { k: 'Π1', c: 'K', t: 'Πινακίδα μηχανήματος', d: '',
+      f: '<div class="frame"></div><i class="rv r1"></i><i class="rv r2"></i><i class="rv r3"></i><i class="rv r4"></i>' + logo + trade + name +
+         '<div class="plate">' + cell('c7', 'Έδρα', 'Τέρμα Ολυμπίας, Αμαλιάδα') + cell('c5', 'Κινητό', '693 6898640') + cell('c6', 'Τηλέφωνο', '26220 28422') + cell('c6', 'Fax', '26220 22002') + cell('c12', 'Υπηρεσίες', sline) + '</div>',
+      b: logo + trade, bk: 1 },
+    { k: 'Π2', c: 'L', t: 'Ετικέτα παλέτας', d: '',
+      f: '<div class="lab"><div class="cell c8 head static">' + trade + name + '</div><div class="cell c4 mark static">' + logo + '</div>' +
+         cell('c4', 'Τηλέφωνο', '26220 28422') + cell('c4', 'Fax', '26220 22002') + cell('c4', 'Κινητό', '693 6898640') +
+         cell('c7', 'Έδρα', 'Τέρμα Ολυμπίας, Αμαλιάδα') + '<div class="cell c5 bars">' + bars + '</div><div class="cell c12 sv name">' + sline + '</div></div>',
+      b: logo + trade, bk: 1 },
+    { k: 'Π3', c: 'M', t: 'Στις περόνες', d: '',
+      f: forks + trade + name + serv2 + addr + phs, b: logo + trade, bk: 1 },
+    { k: 'Π4', c: 'N', t: 'Ράφι αποθήκης', d: '',
+      f: rack + logo + trade + name + serv1 + addr + phs, b: logo + '<div class="beam"></div>' + trade, bk: 1 },
+    { k: 'Π5', c: 'O', t: 'Πέλμα ελαστικού', d: '',
+      f: tread('tr1', 'ac', 3) + logo + trade + name + serv1 + addr + phs, b: tread('tr2', 'oa', 40) + logo + trade, bk: 1 }
+  );
+  var qr = "<div class=\"qr\"><svg viewBox=\"0 0 25 25\" shape-rendering=\"crispEdges\"><path d=\"M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM12 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM24 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM24 13h1v1h-1zM0 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM23 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1z\" fill=\"#000\"/></svg><span>Ιστοσελίδα</span></div>";
+  palettes.push({ n: 'Κίτρινο & γκρι τσιμέντου', bg: '#4a4e54', ac: '#ffd200', ink: '#ffffff', pp: '#ffffff', op: '#26282b', oa: '#16181b' });
+  var chart = '<svg class="bg" viewBox="0 0 85 55" preserveAspectRatio="none"><g fill="none" style="stroke:var(--ink)" stroke-width=".25" opacity=".35">' +
+    '<path d="M59 8V34M66 8V34M73 8V34M80 8V34M52 14.5H80M52 21H80M52 27.5H80"/></g>' +
+    '<path d="M52 7V34H81" fill="none" style="stroke:var(--ink)" stroke-width=".6"/>' +
+    '<path d="M52 11.5H61V17.5H68V23.5H74V29.5H80" fill="none" style="stroke:var(--ac)" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+  var sign = '<svg class="bg" viewBox="0 0 85 55" preserveAspectRatio="none"><polygon points="21,6.5 38,36 4,36" class="f-ac" style="stroke:var(--oa)" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+  var floor = '<svg class="bg" viewBox="0 0 85 55" preserveAspectRatio="none"><rect x="3.6" y="3.6" width="77.8" height="47.8" rx="2.4" fill="none" style="stroke:var(--ac)" stroke-width="1.4"/></svg>';
+  var data = '<div class="data"><span>Έδρα</span><div>ΤΕΡΜΑ ΟΛΥΜΠΙΑΣ, ΑΜΑΛΙΑΔΑ</div><span>Τηλ.</span><div>26220 28422</div><span>Fax</span><div>26220 22002</div><span>Κιν.</span><div>693 6898640</div></div>';
+  layouts.push(
+    { k: 'Π6', c: 'P', t: 'Διάγραμμα φορτίου', f: chart + logo + trade + name + serv2 + addr + phs, b: logo + trade, bk: 1 },
+    { k: 'Π7', c: 'Q', t: 'Προειδοποιητικό σήμα', f: sign + logo + trade + name + serv2 + '<div class="band static">' + addr + phs + '</div>', b: logo + trade, bk: 1 },
+    { k: 'Π8', c: 'R', t: 'Σήμανση δαπέδου', f: floor + '<div class="hz"></div>' + logo + trade + name + serv1 + addr + phs, b: logo + trade, bk: 1 },
+    { k: 'Π9', c: 'S', t: 'Κοντέινερ', f: logo + trade + name + serv1 + data, b: logo + trade, bk: 1 }
+  );
+  var picks = [['Π1', 8], ['Π2', 0], ['Π3', 2], ['Π4', 9], ['Π5', 3], ['Π6', 1], ['Π7', 0], ['Π8', 10], ['Π9', 5]];
+  var html = '<section class="layout hero"><h2>Βασική κάρτα</h2><p>Μπροστινή και πίσω όψη, σε κίτρινο ασφαλείας και μαύρο.</p><div class="grid">' +
+    fig('Α', 0, function () { return 'Μπροστά και πίσω'; }) + '</div></section>' +
+    '<section class="layout"><h2>Εναλλακτικά πρότυπα</h2><p>Εννέα ιδέες παρμένες από τον κόσμο των περονοφόρων και της αποθήκης. Όλες γίνονται σε όποιο χρώμα θέλετε.</p><div class="grid">' +
+    picks.map(function (x, i) { return fig(x[0], x[1], function (L, p) { return '<b>' + (i + 1) + '</b>' + L.t + ' <span>(' + p.n.toLowerCase() + ')</span>'; }); }).join('') +
+    '</div></section>';
+  document.getElementById('out').innerHTML = html;
+})();
+</script>
+</body>
+</html>
